@@ -537,7 +537,7 @@ async function upInner(flags: Record<string, any>, secrets: Record<string, strin
     processes[app] = startDetached(app, ['npx', 'next', 'start', '-p', String(ports[app])], { cwd: path.join(ROOT, cfg.apps[app].cwd), env: appEnv(app, secrets, ctx) })
   }
   log('forwarding Stripe test webhooks to the local site')
-  processes.stripe = startDetached('stripe', ['stripe', 'listen', '--api-key', secrets.STRIPE_SECRET_KEY, '--forward-to', `http://127.0.0.1:${ports.web}${cfg.apps.web.stripeWebhookPath}`], { cwd: ROOT, env: minimalEnv() })
+  processes.stripe = startDetached('stripe', ['stripe', 'listen', '--api-key', secrets.STRIPE_SECRET_KEY, '--all-snapshot', '--forward-to', `http://127.0.0.1:${ports.web}${cfg.apps.web.stripeWebhookPath}`], { cwd: ROOT, env: minimalEnv() })
 
   for (const app of APPS) {
     const ready = await waitHttp(`http://127.0.0.1:${ports[app]}${cfg.apps[app].readyPath}`, (s) => s < 500, cfg.readyTimeoutMs, () => pidAlive(processes[app].pid))
