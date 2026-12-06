@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Shim for the verification driver. Installs bloom's own deps on first run,
+# then hands everything to control.ts. Run from anywhere: ./bloom/control <cmd>
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ ! -x "$here/node_modules/.bin/tsx" ]; then
+  (cd "$here" && npm ci --no-audit --no-fund --silent) >&2
+fi
+exec "$here/node_modules/.bin/tsx" "$here/control.ts" "$@"

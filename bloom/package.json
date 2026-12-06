@@ -1,0 +1,16 @@
+{
+  "name": "bloom-kit",
+  "private": true,
+  "type": "module",
+  "description": "Verification driver for this repo: ./bloom/control. Kept separate from the app's dependencies (not a pnpm workspace member).",
+  "dependencies": {
+    "@clerk/backend": "^2.0.0",
+    "@playwright/test": "^1.49.0",
+    "pg": "^8.13.0",
+    "tsx": "^4.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0"
+  }
+}
