@@ -759,7 +759,11 @@ async function cmdMobileBuild(flags: Record<string, any>) {
   const { name, surface, platform } = mobileCfg(flags)
   const args = platform === 'ios' ? ['expo', 'run:ios', '--no-bundler', ...(flags.device ? ['--device', flags.device] : [])] : ['expo', 'run:android', '--no-bundler', ...(flags.device ? ['--device', flags.device] : [])]
   log(`building the ${name} development app for ${platform} (10 to 20 minutes the first time)`)
+  const pkgFile = path.join(ROOT, surface.cwd, 'package.json')
+  const pkgBefore = fs.readFileSync(pkgFile, 'utf8')
   const result = await runLoggedAsync(['npx', ...args], { cwd: path.join(ROOT, surface.cwd), env: mobileEnv(instance, secrets, surface, platform), logFile: path.join(STATE, `mobile-build-${name}-${platform}.log`) })
+  // expo prebuild rewrites the app's ios/android scripts; keep the tree clean.
+  fs.writeFileSync(pkgFile, pkgBefore)
   if (result.status !== 0) throw productFail('MOBILE_BUILD_FAILED', `${name} did not build for ${platform}`, result.tail)
   emit({ ok: true, command: 'mobile-build', app: name, platform, bundleId: surface.bundleId })
 }
