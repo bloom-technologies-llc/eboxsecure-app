@@ -80,7 +80,7 @@ export default function Page() {
 
   return (
     <SafeAreaView style={{ backgroundColor: "#ffffff", flex: 1 }}>
-      <View>
+      <View className="flex-1">
         <Text className="mb-4 text-2xl font-semibold">Order History</Text>
 
         <VirtualAddressBanner />
