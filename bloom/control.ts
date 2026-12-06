@@ -68,6 +68,8 @@ function minimalEnv(): Record<string, string> {
     const value = process.env[key]
     if (value !== undefined) env[key] = value
   }
+  env.LANG = env.LANG || 'en_US.UTF-8'
+  env.LC_ALL = 'en_US.UTF-8'
   return env
 }
 
