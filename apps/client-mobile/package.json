@@ -65,13 +65,14 @@
     "@types/react": "~19.0.10",
     "eslint": "^9.25.0",
     "eslint-config-expo": "~10.0.0",
-    "typescript": "~5.9.2"
+    "typescript": "~5.8.3"
   },
   "private": true,
   "expo": {
     "install": {
       "exclude": [
-        "@types/react"
+        "@types/react",
+        "typescript"
       ]
     }
   }
