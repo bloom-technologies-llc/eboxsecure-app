@@ -13,6 +13,11 @@ const analyticsInputSchema = z.object({
 });
 
 // Type definitions for activity data
+// Scanned-in orders have no store order number; their vendorOrderId is an
+// internal placeholder ("DEFAULT_<customerId>..."), so show our order id.
+const orderNumber = (id: number, vendorOrderId: string) =>
+  vendorOrderId.startsWith("DEFAULT_") ? String(id) : vendorOrderId;
+
 export interface ActivityItem {
   id: string;
   type: "delivery" | "pickup" | "processing" | "alert";
@@ -554,7 +559,7 @@ export const analyticsRouter = createTRPCRouter({
             id: `delivery-${delivery.id}`,
             type: "delivery" as const,
             title: "Package Delivered",
-            description: `Order #${delivery.vendor_order_id} delivered`,
+            description: `Order #${orderNumber(delivery.id, delivery.vendor_order_id)} delivered`,
             location: delivery.location_name,
             locationId: delivery.location_id,
             customerId: delivery.customer_id,
@@ -604,7 +609,7 @@ export const analyticsRouter = createTRPCRouter({
             id: `pickup-${pickup.id}`,
             type: "pickup" as const,
             title: "Package Picked Up",
-            description: `Order #${pickup.vendor_order_id} collected by customer`,
+            description: `Order #${orderNumber(pickup.id, pickup.vendor_order_id)} collected by customer`,
             location: pickup.location_name,
             locationId: pickup.location_id,
             customerId: pickup.customer_id,
@@ -652,7 +657,7 @@ export const analyticsRouter = createTRPCRouter({
             id: `processing-${process.id}`,
             type: "processing" as const,
             title: "Package Processed",
-            description: `Order #${process.vendor_order_id} ready for pickup`,
+            description: `Order #${orderNumber(process.id, process.vendor_order_id)} ready for pickup`,
             location: process.location_name,
             locationId: process.location_id,
             customerId: process.customer_id,
@@ -757,7 +762,7 @@ export const analyticsRouter = createTRPCRouter({
             id: `alert-delayed-${delayed.id}`,
             type: "alert" as const,
             title: "Delayed Pickup Alert",
-            description: `Order #${delayed.vendor_order_id} awaiting pickup for ${daysDelayed} days`,
+            description: `Order #${orderNumber(delayed.id, delayed.vendor_order_id)} awaiting pickup for ${daysDelayed} days`,
             location: delayed.location_name,
             locationId: delayed.location_id,
             customerId: delayed.customer_id,

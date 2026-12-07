@@ -188,7 +188,11 @@ export default function CarrierOrdersTable({
                 onClick={() => handleRowClick(order.id)}
               >
                 <TableCell className="font-medium">#{order.id}</TableCell>
-                <TableCell>{order.vendorOrderId}</TableCell>
+                <TableCell>
+                  {order.vendorOrderId.startsWith("DEFAULT_")
+                    ? order.id
+                    : order.vendorOrderId}
+                </TableCell>
                 <TableCell>
                   {order.customer.firstName && order.customer.lastName
                     ? `${order.customer.firstName} ${order.customer.lastName}`

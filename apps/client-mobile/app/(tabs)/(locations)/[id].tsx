@@ -262,7 +262,10 @@ export default function LocationDetailPage() {
                     <View className="flex-row items-start justify-between">
                       <View className="flex-1">
                         <Text className="font-medium text-gray-900">
-                          Order #{order.vendorOrderId}
+                          Order #
+                          {order.vendorOrderId.startsWith("DEFAULT_")
+                            ? order.id
+                            : order.vendorOrderId}
                         </Text>
                         <View className="mt-2 flex-row items-center gap-4">
                           <View className="flex-row items-center">
