@@ -16,6 +16,25 @@ import {
   Package,
 } from "phosphor-react-native";
 
+// LocationHours.dayOfWeek: 0 = Sunday. Show the week Monday first.
+const DAY_NAMES = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
+const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
+
+// "HH:MM" (24h) -> "9:00 AM"
+function formatTime(time: string) {
+  const [h = 0, m = 0] = time.split(":").map(Number);
+  const period = h >= 12 ? "PM" : "AM";
+  return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${period}`;
+}
+
 export default function LocationDetailPage() {
   const params = useLocalSearchParams();
   const locationId = parseInt(params.id as string);
@@ -239,6 +258,32 @@ export default function LocationDetailPage() {
             )}
           </View>
         </View>
+
+        {/* Opening Hours (older APIs may not return `hours`) */}
+        {location.hours && location.hours.length > 0 && (
+          <View className="mb-6">
+            <Text className="mb-4 text-xl font-semibold text-gray-900">
+              Hours
+            </Text>
+            <Card>
+              <CardContent>
+                {WEEK_ORDER.map((day) => {
+                  const hours = location.hours.find((h) => h.dayOfWeek === day);
+                  return (
+                    <View key={day} className="flex-row justify-between py-1">
+                      <Text className="text-gray-600">{DAY_NAMES[day]}</Text>
+                      <Text className="text-gray-900">
+                        {hours?.isOpen && hours.openTime && hours.closeTime
+                          ? `${formatTime(hours.openTime)} – ${formatTime(hours.closeTime)}`
+                          : "Closed"}
+                      </Text>
+                    </View>
+                  );
+                })}
+              </CardContent>
+            </Card>
+          </View>
+        )}
 
         {/* Location Info Section */}
         <View className="mb-6">

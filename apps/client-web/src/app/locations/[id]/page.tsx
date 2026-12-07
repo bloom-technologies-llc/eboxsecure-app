@@ -12,6 +12,25 @@ import { Card, CardContent, CardHeader, CardTitle } from "@ebox/ui/card";
 import { useToast } from "@ebox/ui/hooks/use-toast";
 import { Skeleton } from "@ebox/ui/skeleton";
 
+// LocationHours.dayOfWeek: 0 = Sunday. Show the week Monday first.
+const DAY_NAMES = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
+const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
+
+// "HH:MM" (24h) -> "9:00 AM"
+function formatTime(time: string) {
+  const [h = 0, m = 0] = time.split(":").map(Number);
+  const period = h >= 12 ? "PM" : "AM";
+  return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${period}`;
+}
+
 function GoogleMap({
   address,
   name,
@@ -258,6 +277,31 @@ export default function LocationDetailPage() {
               </>
             )}
           </div>
+
+          {location.hours && location.hours.length > 0 && (
+            <Card className="mb-6">
+              <CardHeader>
+                <CardTitle className="text-lg">Hours</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-1 text-sm">
+                {WEEK_ORDER.map((day) => {
+                  const hours = location.hours.find((h) => h.dayOfWeek === day);
+                  return (
+                    <div key={day} className="flex justify-between gap-4">
+                      <span className="text-muted-foreground">
+                        {DAY_NAMES[day]}
+                      </span>
+                      <span>
+                        {hours?.isOpen && hours.openTime && hours.closeTime
+                          ? `${formatTime(hours.openTime)} – ${formatTime(hours.closeTime)}`
+                          : "Closed"}
+                      </span>
+                    </div>
+                  );
+                })}
+              </CardContent>
+            </Card>
+          )}
         </div>
 
         <div>

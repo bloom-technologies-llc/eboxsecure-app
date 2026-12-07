@@ -237,6 +237,16 @@ export const favoritesRouter = createTRPCRouter({
               pickedUpAt: true,
             },
           },
+          // dayOfWeek: 0 = Sunday; openTime/closeTime are "HH:MM" or null.
+          hours: {
+            orderBy: { dayOfWeek: "asc" },
+            select: {
+              dayOfWeek: true,
+              openTime: true,
+              closeTime: true,
+              isOpen: true,
+            },
+          },
         },
       });
 
