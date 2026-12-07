@@ -1,0 +1,12 @@
+{
+  "d. replay the same (now used) customerA token for order 1": {
+    "status": 409,
+    "code": "CONFLICT",
+    "message": "This order has already been picked up."
+  },
+  "e. associate (location 1) with valid customerB token for order 6 at location 2": {
+    "status": 403,
+    "code": "FORBIDDEN",
+    "message": "This order is held at a different location."
+  }
+}

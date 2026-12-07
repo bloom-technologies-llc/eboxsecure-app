@@ -1,0 +1,22 @@
+{
+  "sql": "select id, \"pickedUpAt\", \"pickedUpById\" from \"Order\" where id in (1,2,6) order by id",
+  "rows": [
+    {
+      "id": 1,
+      "pickedUpAt": "2026-12-07T05:32:37.637Z",
+      "pickedUpById": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF"
+    },
+    {
+      "id": 2,
+      "pickedUpAt": null,
+      "pickedUpById": null
+    },
+    {
+      "id": 6,
+      "pickedUpAt": null,
+      "pickedUpById": null
+    }
+  ],
+  "rowCount": 3,
+  "truncated": false
+}

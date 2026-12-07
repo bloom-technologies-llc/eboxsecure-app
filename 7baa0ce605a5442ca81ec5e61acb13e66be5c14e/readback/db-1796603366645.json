@@ -1,0 +1,25 @@
+{
+  "sql": "select id, \"firstName\", \"photoLink\" is not null as has_photo, subscription from \"CustomerAccount\"",
+  "rows": [
+    {
+      "id": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "firstName": "Avery",
+      "has_photo": true,
+      "subscription": "BASIC_PLUS"
+    },
+    {
+      "id": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "firstName": "Blake",
+      "has_photo": true,
+      "subscription": "BASIC"
+    },
+    {
+      "id": "user_3N7aivsgEQrQkSPc7BeOcRvFJFc",
+      "firstName": "Nico",
+      "has_photo": false,
+      "subscription": "BASIC"
+    }
+  ],
+  "rowCount": 3,
+  "truncated": false
+}

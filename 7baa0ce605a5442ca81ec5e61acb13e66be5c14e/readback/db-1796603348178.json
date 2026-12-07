@@ -1,0 +1,70 @@
+{
+  "sql": "select o.id, o.\"vendorOrderId\", o.total, o.\"deliveredDate\" is not null as delivered, o.\"pickedUpAt\" is not null as picked, o.\"shippedLocationId\", o.\"customerId\" from \"Order\" o order by o.id",
+  "rows": [
+    {
+      "id": 1,
+      "vendorOrderId": "BLOOM-1001",
+      "total": 42.5,
+      "delivered": true,
+      "picked": false,
+      "shippedLocationId": 1,
+      "customerId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF"
+    },
+    {
+      "id": 2,
+      "vendorOrderId": "BLOOM-1002",
+      "total": 18.99,
+      "delivered": true,
+      "picked": false,
+      "shippedLocationId": 1,
+      "customerId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF"
+    },
+    {
+      "id": 3,
+      "vendorOrderId": "BLOOM-1003",
+      "total": 120,
+      "delivered": true,
+      "picked": false,
+      "shippedLocationId": 1,
+      "customerId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF"
+    },
+    {
+      "id": 4,
+      "vendorOrderId": "BLOOM-1004",
+      "total": 65.25,
+      "delivered": true,
+      "picked": true,
+      "shippedLocationId": 1,
+      "customerId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF"
+    },
+    {
+      "id": 5,
+      "vendorOrderId": "BLOOM-1005",
+      "total": 9.99,
+      "delivered": false,
+      "picked": false,
+      "shippedLocationId": 1,
+      "customerId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF"
+    },
+    {
+      "id": 6,
+      "vendorOrderId": "BLOOM-1006",
+      "total": 33,
+      "delivered": true,
+      "picked": false,
+      "shippedLocationId": 2,
+      "customerId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un"
+    },
+    {
+      "id": 7,
+      "vendorOrderId": "BLOOM-1007",
+      "total": 12.5,
+      "delivered": true,
+      "picked": true,
+      "shippedLocationId": 2,
+      "customerId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un"
+    }
+  ],
+  "rowCount": 7,
+  "truncated": false
+}

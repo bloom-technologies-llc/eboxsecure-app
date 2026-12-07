@@ -1,0 +1,262 @@
+{
+  "sql": "select id, \"userId\", status from \"Session\"",
+  "rows": [
+    {
+      "id": "sess_3N7fVZVxMGzgHjjnRskCd44piXY",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7fUku4IK0wrcIZCnGcZCiIUG6",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7fNxqnYSyDS1PyZ9RxKEOOUyX",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7fM9INJ9V5i7yauCxzDcJrn7a",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7fLFGUhQfTBFtGzGf1NrtHtrO",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7fFa7tOYox3Da4EehDHhz8hUT",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7fDALNVoZLW8MIfnGs3GxvEGQ",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7fBRdtBZh6TTSqVJDg5DYYSDB",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7f9M1zBxUQtW0dPjmm6GqoLq0",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7f39JrKm93O9wRby6PF3szZI0",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "REMOVED"
+    },
+    {
+      "id": "sess_3N7esWuER3Ey6s4HOdvdOJ3WOQb",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7eg3LA3ki8Qoy2KeKpXmARuIO",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7dXhwwajehOa2CcvooFoq9WOc",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ENDED"
+    },
+    {
+      "id": "sess_3N7dQA5CZRYQk8deuKtKKBhlTnQ",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ENDED"
+    },
+    {
+      "id": "sess_3N7dLq6bhLjHw80skcMdc0oZnKZ",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ENDED"
+    },
+    {
+      "id": "sess_3N7dJ9x0lnvgnrPGFwmhvIbLQxi",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ENDED"
+    },
+    {
+      "id": "sess_3N7dGO05GalX9ECPzxIwCNge6RB",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ENDED"
+    },
+    {
+      "id": "sess_3N7d9rsKIUJ0bDaDoRUVhRFiBol",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ENDED"
+    },
+    {
+      "id": "sess_3N7csNy4IY9Yp6SttIaJC5ztyVH",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ENDED"
+    },
+    {
+      "id": "sess_3N7fMzRchk4FOG5A2OWVRgBYHri",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7fAmGK8iiVifzYxj8XpR9Binq",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7f8I6M7sdw7vF337tXhvYKeKW",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7f2JAsUVVDReK4PBOp1JlLKWq",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7czH6cROGRZJc3V1x4IOGXoDO",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7crevXrj91CUbmxQLviTXWeGm",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7cqcoliN4HVsPBnXNbuUjXywq",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7ckzQukS0A71H71UeHB14LLoU",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7ccVUJqJkFRyh86Sil64VkD36",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7caaKZMLVgsKWXSgGculy8Geq",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7cZlb6CYahq42LdnQzqiecC55",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7cYnez80269fPm7TgmjXHSlet",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7cPS692QUaIxKY3MSSw3GZKRq",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7cP1uSssFZXuUlVwP6gpzwRz1",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7cN8mxxAD0FRAvwze8tn8Bq6o",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7c17ljejJ26iXeB3IO3YWfjv0",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7bwgL1NZim54j8bZmjtvKbvyF",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7bu5clQRzdCIvS74j2RwT56Ml",
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7g6xIEw4w2S69VLchrCbOzDxp",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7fuB4xRMYh0xpLcZ5Tg4ztPjm",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7fkut0jI3DpyWQYesbmjlh9Oy",
+      "userId": "user_3N7aivsgEQrQkSPc7BeOcRvFJFc",
+      "status": "REMOVED"
+    },
+    {
+      "id": "sess_3N7fYN9ksOEpQxtT291AtRAP1rn",
+      "userId": "user_3N7aivsgEQrQkSPc7BeOcRvFJFc",
+      "status": "REMOVED"
+    },
+    {
+      "id": "sess_3N7fOAnXXQU38mu13u889jR4avj",
+      "userId": "user_3N7aivsgEQrQkSPc7BeOcRvFJFc",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7fNLwMLgofq9YEaw3FNeacGXp",
+      "userId": "user_3N7aivsgEQrQkSPc7BeOcRvFJFc",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7eyAu2xZB590z5UdNIcmqF157",
+      "userId": "user_3N7aivsgEQrQkSPc7BeOcRvFJFc",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7euRV76Px0DqWAnY59tThuTN4",
+      "userId": "user_3N7aivsgEQrQkSPc7BeOcRvFJFc",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7eeVpaaI6e5rnCVLBbQJKmDuP",
+      "userId": "user_3N7aivsgEQrQkSPc7BeOcRvFJFc",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7edwn8nbiCRRMmJQ271TBq5j1",
+      "userId": "user_3N7aivsgEQrQkSPc7BeOcRvFJFc",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7ediWQ1kaJTk9crxb63MyccKC",
+      "userId": "user_3N7aivsgEQrQkSPc7BeOcRvFJFc",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7cNgqEb6TpgadPQA8lcclnzte",
+      "userId": "user_3N7aivsgEQrQkSPc7BeOcRvFJFc",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7c1MsNYzKXKpKAhPWry3YCobW",
+      "userId": "user_3N7aivsgEQrQkSPc7BeOcRvFJFc",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sess_3N7g7zhdY3SKg2HSUw48oJGwzhv",
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "status": "ACTIVE"
+    }
+  ],
+  "rowCount": 51,
+  "truncated": false
+}

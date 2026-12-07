@@ -1,0 +1,17 @@
+{
+  "a. old client shape {orderId, customerId} (no token)": {
+    "status": 400,
+    "code": "BAD_REQUEST",
+    "message": "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"pickupToken\"\n    ],\n    \"message\": \"Required\"\n  }\n]"
+  },
+  "b. bogus token": {
+    "status": 400,
+    "code": "BAD_REQUEST",
+    "message": "Invalid or corrupted QR code. Please try again."
+  },
+  "c. valid customerA token for order 1, but orderId 2": {
+    "status": 400,
+    "code": "BAD_REQUEST",
+    "message": "This QR code does not match the order."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "sql": "select id, \"pickedUpAt\", \"pickedUpById\" from \"Order\" where id in (1,2,6) order by id",
+  "rows": [
+    {
+      "id": 1,
+      "pickedUpAt": null,
+      "pickedUpById": null
+    },
+    {
+      "id": 2,
+      "pickedUpAt": null,
+      "pickedUpById": null
+    },
+    {
+      "id": 6,
+      "pickedUpAt": null,
+      "pickedUpById": null
+    }
+  ],
+  "rowCount": 3,
+  "truncated": false
+}

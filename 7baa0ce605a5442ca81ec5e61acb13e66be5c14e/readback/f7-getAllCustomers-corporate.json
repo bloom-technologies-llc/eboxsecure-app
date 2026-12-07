@@ -1,0 +1,109 @@
+[
+  {
+    "input": {
+      "page": 1,
+      "limit": 1
+    },
+    "names": [
+      "Nico Bloomtest (BASIC)"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 1,
+      "totalCount": 3,
+      "totalPages": 3,
+      "hasNextPage": true
+    }
+  },
+  {
+    "input": {
+      "page": 1,
+      "limit": 1,
+      "search": "blake"
+    },
+    "names": [
+      "Blake Bloomtest (BASIC)"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 1,
+      "totalCount": 1,
+      "totalPages": 1,
+      "hasNextPage": false
+    }
+  },
+  {
+    "input": {
+      "page": 1,
+      "limit": 1,
+      "search": "bloom-customerb"
+    },
+    "names": [
+      "Blake Bloomtest (BASIC)"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 1,
+      "totalCount": 1,
+      "totalPages": 1,
+      "hasNextPage": false
+    }
+  },
+  {
+    "input": {
+      "page": 1,
+      "limit": 1,
+      "search": "Avery Bloomtest"
+    },
+    "names": [
+      "Avery Bloomtest (BASIC_PLUS)"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 1,
+      "totalCount": 1,
+      "totalPages": 1,
+      "hasNextPage": false
+    }
+  },
+  {
+    "input": {
+      "page": 1,
+      "limit": 1,
+      "subscriptions": [
+        "BASIC"
+      ]
+    },
+    "names": [
+      "Nico Bloomtest (BASIC)"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 1,
+      "totalCount": 2,
+      "totalPages": 2,
+      "hasNextPage": true
+    }
+  },
+  {
+    "input": {
+      "page": 1,
+      "limit": 20,
+      "subscriptions": [
+        "BASIC_PLUS",
+        "BASIC"
+      ],
+      "search": "nico"
+    },
+    "names": [
+      "Nico Bloomtest (BASIC)"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 20,
+      "totalCount": 1,
+      "totalPages": 1,
+      "hasNextPage": false
+    }
+  }
+]
