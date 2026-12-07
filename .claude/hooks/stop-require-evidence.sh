@@ -35,9 +35,15 @@ if [ -n "$uncommitted" ]; then
   exit 2
 fi
 
-sha="$(git rev-parse HEAD)"
-dir="$root/bloom/evidence/$sha"
-fail() { echo "bloom: app code changed on this branch but the evidence for commit ${sha:0:8} is incomplete: $1. Follow /bloom-verify: drive the app, save screenshots under bloom/evidence/$sha/screens, and write bloom/evidence/$sha/report.md. Report failures and what you could not check faithfully." >&2; exit 2; }
-
-problem="$("$root/bloom/check-evidence.sh" "$dir" 2>&1)" || fail "$problem"
-exit 0
+# Evidence belongs to the last commit that changed app code. Commits after it
+# that only touch bloom/, .claude/ or docs do not invalidate it, so evidence
+# for any commit from that one up to HEAD counts.
+app_sha="$(git log -1 --format=%H "$base"..HEAD -- . ':(exclude)bloom' ':(exclude).claude' ':(exclude)docs' ':(exclude)*.md' ':(exclude)CLAUDE.md')"
+[ -n "$app_sha" ] || app_sha="$(git rev-parse HEAD)"
+problem=""
+for sha in $(git rev-list "$app_sha"^..HEAD 2>/dev/null || git rev-parse HEAD); do
+  dir="$root/bloom/evidence/$sha"
+  if problem="$("$root/bloom/check-evidence.sh" "$dir" 2>&1)"; then exit 0; fi
+done
+echo "bloom: app code changed on this branch but there is no complete evidence for commit ${app_sha:0:8} (or a later bloom-only commit): $problem. Follow /bloom-verify: drive the app, save screenshots under bloom/evidence/<sha>/screens, and write bloom/evidence/<sha>/report.md. Report failures and what you could not check faithfully." >&2
+exit 2
