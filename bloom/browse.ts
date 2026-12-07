@@ -55,9 +55,24 @@ export async function openSignedInApp(options: SignedInAppOptions): Promise<Sign
     const clerk = createClerkClient({ secretKey: options.clerkSecretKey })
     const ticket = (await clerk.signInTokens.createSignInToken({ userId: options.userId, expiresInSeconds: 300 })).token
     await page.goto(`${options.origin}${options.signInPath}?__clerk_ticket=${ticket}`, { waitUntil: 'domcontentloaded' })
+    // Clerk can ask a test user for a second factor on a new device
+    // (/sign-in/factor-two). Test identities (+clerk_test, 555-01xx phones)
+    // always accept the code 424242.
+    let codeEntered = false
     await until(
-      async () => (await context.cookies(options.origin)).some((c) => c.name.startsWith('__session')),
-      45000,
+      async () => {
+        if ((await context.cookies(options.origin)).some((c) => c.name.startsWith('__session'))) return true
+        if (!codeEntered && /factor-(one|two)/.test(page.url())) {
+          const input = page.locator('input[autocomplete="one-time-code"], input[name="code"], input[inputmode="numeric"]').first()
+          if (await input.isVisible().catch(() => false)) {
+            await input.click()
+            await page.keyboard.type('424242', { delay: 50 })
+            codeEntered = true
+          }
+        }
+        return false
+      },
+      60000,
       'Clerk did not sign the test user in'
     )
   }
