@@ -80,7 +80,7 @@ export function TRPCReactProvider(props: { children: React.ReactNode }) {
   );
 }
 
-const getBaseUrl = () => {
+export const getBaseUrl = () => {
   // Set per build profile in eas.json (EXPO_PUBLIC_API_URL); falls back to QA.
   return process.env.EXPO_PUBLIC_API_URL ?? `https://app-qa.eboxsecure.com`;
   // return `http://localhost:3000`;
