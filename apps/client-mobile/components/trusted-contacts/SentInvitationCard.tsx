@@ -42,8 +42,20 @@ export default function SentInvitationCard({
     },
   );
 
+  const cancelPendingSignup =
+    api.trustedContacts.cancelPendingSignupInvitation.useMutation({
+      onSuccess: () => {
+        utils.trustedContacts.getSentPendingInvitations.invalidate();
+        setIsCanceling(false);
+      },
+      onError: (error) => {
+        console.error("Failed to cancel invitation:", error);
+        Alert.alert("Error", "Failed to cancel invitation");
+        setIsCanceling(false);
+      },
+    });
+
   const handleCancel = () => {
-    if (!invitation.trustedContactId) return;
 
     const displayName =
       invitation.trustedContact.firstName && invitation.trustedContact.lastName
@@ -63,9 +75,13 @@ export default function SentInvitationCard({
           style: "destructive",
           onPress: () => {
             setIsCanceling(true);
-            cancelInvitation.mutate({
-              trustedContactId: invitation.trustedContactId!,
-            });
+            if (invitation.trustedContactId) {
+              cancelInvitation.mutate({
+                trustedContactId: invitation.trustedContactId,
+              });
+            } else {
+              cancelPendingSignup.mutate({ invitationId: invitation.id });
+            }
           },
         },
       ],
@@ -109,16 +125,14 @@ export default function SentInvitationCard({
           </View>
         </View>
 
-        {invitation.trustedContactId && (
-          <Button
-            onPress={handleCancel}
-            disabled={isCanceling}
-            variant="outline"
-            size="sm"
-          >
-            {isCanceling ? "..." : "Cancel"}
-          </Button>
-        )}
+        <Button
+          onPress={handleCancel}
+          disabled={isCanceling}
+          variant="outline"
+          size="sm"
+        >
+          {isCanceling ? "..." : "Cancel"}
+        </Button>
       </View>
 
       <View

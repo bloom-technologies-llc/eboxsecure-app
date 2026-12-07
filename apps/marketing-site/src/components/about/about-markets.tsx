@@ -51,7 +51,7 @@ export function AboutMarkets() {
                     <span className="font-medium text-foreground">
                       Address:
                     </span>
-                    <span>123 Main Street, Carmel, IN 46032</span>
+                    <span>1964 Rhettsbury St, Carmel, IN 46032</span>
                   </li>
                   <li className="flex gap-x-2">
                     <span className="font-medium text-foreground">Hours:</span>

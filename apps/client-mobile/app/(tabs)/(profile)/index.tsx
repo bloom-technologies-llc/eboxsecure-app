@@ -4,6 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Link } from "expo-router";
 import { api } from "@/trpc/react";
 import { showToast } from "@/utils/toast";
+import { webUrl } from "@/utils/web-url";
 import { useAuth, useUser } from "@clerk/clerk-expo";
 
 export default function Page() {
@@ -108,9 +109,7 @@ export default function Page() {
           <Text
             className="text-[#333333]"
             onPress={() =>
-              Linking.openURL(
-                "https://app.eboxsecure.com/settings/subscription",
-              )
+              Linking.openURL(webUrl("/settings/subscription"))
             }
           >
             Manage subscription (web only)
@@ -123,7 +122,12 @@ export default function Page() {
           </Text>
         </View>
         <View className=" flex flex-row justify-between border border-t-0 border-[#e4e4e7] px-6 py-5">
-          <Text className="text-[#333333]">Purchase history</Text>
+          <Pressable
+            onPress={() => Linking.openURL(webUrl("/settings/billing"))}
+            accessibilityRole="link"
+          >
+            <Text className="text-[#333333]">Purchase history</Text>
+          </Pressable>
         </View>
         <View className="flex flex-row justify-between border border-t-0 border-[#e4e4e7] px-6 py-5">
           <Pressable onPress={async () => onLogOut()}>

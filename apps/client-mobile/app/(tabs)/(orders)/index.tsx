@@ -10,6 +10,7 @@ import { Image } from "expo-image";
 import { Link } from "expo-router";
 import VirtualAddressBanner from "@/components/VirtualAddressBanner";
 import { api } from "@/trpc/react";
+import { displayOrderNumber } from "@/utils/order-number";
 
 import type { RouterOutput } from "@ebox/client-api";
 
@@ -21,7 +22,7 @@ const getShippingStatus = (order: OrderView) => {
   if (order.pickedUpAt) return "Picked Up";
   if (order.deliveredDate) return "Delivered";
   if (order.processedAt) return "Processed";
-  return "Order";
+  return "In transit";
 };
 
 const OrderCard = ({ order }: { order: OrderView }) => {
@@ -45,7 +46,7 @@ const OrderCard = ({ order }: { order: OrderView }) => {
           <View className="flex flex-1 gap-y-2">
             <View className="flex flex-row items-center gap-x-2">
               <Text className="text-base font-semibold text-gray-800">
-                Order #{order.id}
+                Order #{displayOrderNumber(order.id, order.vendorOrderId)}
               </Text>
               {!directlyOwned && (
                 <View className="rounded-full bg-yellow-100 px-2 py-1">
@@ -80,7 +81,7 @@ export default function Page() {
 
   return (
     <SafeAreaView style={{ backgroundColor: "#ffffff", flex: 1 }}>
-      <View>
+      <View className="flex-1">
         <Text className="mb-4 text-2xl font-semibold">Order History</Text>
 
         <VirtualAddressBanner />

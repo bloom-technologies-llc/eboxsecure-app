@@ -13,6 +13,7 @@ import {
 import { Image } from "expo-image";
 import { useLocalSearchParams } from "expo-router";
 import { api } from "@/trpc/react";
+import { displayOrderNumber } from "@/utils/order-number";
 import { Ionicons } from "@expo/vector-icons";
 import QRCode from "react-qr-code";
 
@@ -167,9 +168,7 @@ export default function Page() {
               <View className="flex flex-row justify-between border border-[#e4e4e7] px-6 py-5">
                 <Text className="text-[#333333]">Order ID #</Text>
                 <Text className="text-[#333333]">
-                  {order.vendorOrderId.length > 15
-                    ? `${order.vendorOrderId.slice(0, 15)}...`
-                    : order.vendorOrderId}
+                  {displayOrderNumber(order.id, order.vendorOrderId)}
                 </Text>
               </View>
               <View className="flex flex-row justify-between border border-[#e4e4e7] px-6 py-5">
@@ -178,9 +177,11 @@ export default function Page() {
                   {order.total === -1 ? "N/A" : `$${order.total}`}
                 </Text>
               </View>
-              <View className="flex flex-row justify-between border border-[#e4e4e7] px-6 py-5">
+              <View className="flex flex-row justify-between gap-3 border border-[#e4e4e7] px-6 py-5">
                 <Text className="text-[#333333]">Customer Email</Text>
-                <Text className="text-[#333333]">{order.customer.email}</Text>
+                <Text className="flex-1 text-right text-[#333333]">
+                  {order.customer.email}
+                </Text>
               </View>
               <View className="flex flex-row justify-between border border-t-0 border-[#e4e4e7] px-6 py-5">
                 <Text className="text-[#333333]">Customer Phone Number</Text>
@@ -243,7 +244,7 @@ export default function Page() {
           visible={shareModalVisible}
           onClose={() => setShareModalVisible(false)}
           orderId={orderId}
-          vendorOrderId={order.vendorOrderId}
+          vendorOrderId={displayOrderNumber(order.id, order.vendorOrderId)}
         />
       )}
     </ScrollView>
@@ -412,10 +413,7 @@ function ShareModal({
         {/* Order Info */}
         <View className="border-b border-gray-200 bg-gray-50 p-4">
           <Text className="text-sm text-gray-600">
-            Internal Order ID: {orderId}
-          </Text>
-          <Text className="text-sm text-gray-600">
-            Vendor Order #: {vendorOrderId}
+            Order #: {vendorOrderId ?? orderId}
           </Text>
           <Text className="mt-2 text-sm text-gray-500">
             Select trusted contacts who can pick up this order on your behalf.

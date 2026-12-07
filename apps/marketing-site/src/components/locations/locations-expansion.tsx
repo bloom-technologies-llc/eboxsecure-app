@@ -4,42 +4,42 @@ const expansionMarkets = [
   {
     city: "Indianapolis",
     state: "IN",
-    status: "Coming Q1 2024",
+    status: "Coming soon",
     description:
       "Expanding our reach to serve the greater Indianapolis metropolitan area.",
   },
   {
     city: "Chicago",
     state: "IL",
-    status: "Coming Q2 2024",
+    status: "Coming soon",
     description:
       "Our first out-of-state location will serve the Chicago metropolitan area.",
   },
   {
     city: "Cincinnati",
     state: "OH",
-    status: "Coming Q3 2024",
+    status: "Coming soon",
     description:
       "Expanding eastward to serve the Cincinnati metropolitan area.",
   },
   {
     city: "Louisville",
     state: "KY",
-    status: "Coming Q4 2024",
+    status: "Coming soon",
     description:
       "Bringing secure package delivery to the Louisville metropolitan area.",
   },
   {
     city: "Columbus",
     state: "OH",
-    status: "Planned 2025",
+    status: "Planned",
     description:
       "Future expansion plans include the Columbus metropolitan area.",
   },
   {
     city: "Detroit",
     state: "MI",
-    status: "Planned 2025",
+    status: "Planned",
     description:
       "Future expansion plans include the Detroit metropolitan area.",
   },

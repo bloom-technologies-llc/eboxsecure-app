@@ -1,5 +1,6 @@
 import {
   ActivityIndicator,
+  Alert,
   SafeAreaView,
   Text,
   TouchableOpacity,
@@ -12,7 +13,15 @@ import { useAuth } from "@clerk/clerk-expo";
 import { ChartBar, Package, Scan } from "phosphor-react-native";
 
 export default function Page() {
-  const { userId, isLoaded, isSignedIn } = useAuth();
+  const { userId, isLoaded, isSignedIn, signOut } = useAuth();
+
+  // Once signed out, isSignedIn flips and the Redirect below goes to /sign-in.
+  const confirmSignOut = () => {
+    Alert.alert("Sign out", "Are you sure you want to sign out?", [
+      { text: "Cancel", style: "cancel" },
+      { text: "Sign out", style: "destructive", onPress: () => signOut() },
+    ]);
+  };
 
   // Show loading while Clerk is initializing
   if (!isLoaded) {
@@ -101,6 +110,15 @@ export default function Page() {
 
         {/* Footer Info */}
         <View className="pb-2 pt-4">
+          <TouchableOpacity
+            className="mb-4 items-center rounded-xl border border-slate-300 bg-white p-4"
+            onPress={confirmSignOut}
+            activeOpacity={0.8}
+          >
+            <Text className="text-base font-semibold text-slate-700">
+              Sign out
+            </Text>
+          </TouchableOpacity>
           <Text className="text-center text-xs text-slate-500">
             EboxSecure Admin Portal • Internal Use Only
           </Text>

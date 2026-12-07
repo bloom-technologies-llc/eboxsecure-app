@@ -6,7 +6,7 @@ const CLERK_PUBLISHABLE_KEY =
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: "EboxSecure",
+  name: process.env.APP_VARIANT === "qa" ? "EboxSecure QA" : "EboxSecure",
   slug: "ebox-client-mobile",
   scheme: "expo",
   version: "0.3.19",

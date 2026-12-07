@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@clerk/clerk-expo";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { httpBatchLink, loggerLink } from "@trpc/client";
@@ -35,7 +35,23 @@ export const api = createTRPCReact<AppRouter>();
 
 export function TRPCReactProvider(props: { children: React.ReactNode }) {
   const queryClient = getQueryClient();
-  const { getToken } = useAuth();
+  const { getToken, isLoaded, userId } = useAuth();
+
+  // The query cache outlives sign-out, so after switching accounts the next
+  // user would see the previous user's cached orders. Drop it whenever the
+  // signed-in user changes (sign-out included).
+  const previousUserId = useRef<string | null | undefined>(undefined);
+  useEffect(() => {
+    if (!isLoaded) return;
+    const current = userId ?? null;
+    if (
+      previousUserId.current !== undefined &&
+      previousUserId.current !== current
+    ) {
+      queryClient.clear();
+    }
+    previousUserId.current = current;
+  }, [isLoaded, userId, queryClient]);
 
   const [trpcClient] = useState(() =>
     api.createClient({
@@ -80,7 +96,7 @@ export function TRPCReactProvider(props: { children: React.ReactNode }) {
   );
 }
 
-const getBaseUrl = () => {
+export const getBaseUrl = () => {
   // Set per build profile in eas.json (EXPO_PUBLIC_API_URL); falls back to QA.
   return process.env.EXPO_PUBLIC_API_URL ?? `https://app-qa.eboxsecure.com`;
   // return `http://localhost:3000`;

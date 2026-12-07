@@ -1,0 +1,228 @@
+{
+  "client": "eboxsecure",
+  "install": [
+    "pnpm",
+    "install",
+    "--offline",
+    "--ignore-scripts"
+  ],
+  "postInstall": [
+    [
+      "npx",
+      "prisma",
+      "generate",
+      "--schema",
+      "packages/db/prisma/schema.prisma"
+    ]
+  ],
+  "portRange": [
+    4100,
+    4899
+  ],
+  "readyTimeoutMs": 180000,
+  "env": {
+    "blankEverythingIn": [
+      ".env.example",
+      "apps/client-web/.env.example",
+      "apps/admin-portal/.env.example"
+    ],
+    "fixed": {
+      "NODE_ENV": "production",
+      "SKIP_ENV_VALIDATION": "",
+      "NEXT_TELEMETRY_DISABLED": "1",
+      "NEXT_PUBLIC_CLERK_SIGN_IN_URL": "/sign-in",
+      "NEXT_PUBLIC_CLERK_SIGN_UP_URL": "/sign-up",
+      "JWT_SECRET_KEY": "bloom-local-jwt-secret-not-real-0123456789",
+      "PICKUP_TOKEN_JWT_SECRET_KEY": "bloom-local-pickup-secret-not-real-0123456789",
+      "PICKUP_TOKEN_ISSUER": "bloom-local",
+      "PICKUP_TOKEN_AUDIENCE": "bloom-local",
+      "TWILIO_ACCOUNT_SID": "ACbloomfake00000000000000000000000",
+      "TWILIO_AUTH_TOKEN": "bloom-fake",
+      "TWILIO_PHONE_NUMBER": "+15005550006",
+      "RESEND_API_KEY": "re_bloom_fake",
+      "RESEND_FROM_EMAIL": "bloom@example.com",
+      "CONTACT_FORM_TO_EMAIL": "bloom@example.com",
+      "AWS_REGION": "us-east-1",
+      "AWS_ACCESS_KEY_ID": "bloom-fake",
+      "AWS_SECRET_ACCESS_KEY": "bloom-fake",
+      "NEXT_PUBLIC_VERCEL_ENV": "preview"
+    },
+    "perApp": {
+      "web": {
+        "fromSecrets": {
+          "CLERK_SECRET_KEY": "CUSTOMER_CLERK_SECRET_KEY",
+          "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY": "CUSTOMER_CLERK_PUBLISHABLE_KEY",
+          "CLERK_CREATE_USER_WEBHOOK_SECRET": "CUSTOMER_CLERK_CREATE_USER_WEBHOOK_SECRET",
+          "CLERK_MANAGE_SESSION_WEBHOOK_SECRET": "CUSTOMER_CLERK_MANAGE_SESSION_WEBHOOK_SECRET",
+          "STRIPE_SECRET_KEY": "STRIPE_SECRET_KEY",
+          "UPLOADTHING_TOKEN": "UPLOADTHING_TOKEN"
+        }
+      },
+      "admin": {
+        "fromSecrets": {
+          "CLERK_SECRET_KEY": "ADMIN_CLERK_SECRET_KEY",
+          "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY": "ADMIN_CLERK_PUBLISHABLE_KEY",
+          "CLERK_CREATE_USER_WEBHOOK_SECRET": "ADMIN_CLERK_CREATE_USER_WEBHOOK_SECRET",
+          "STRIPE_SECRET_KEY": "STRIPE_SECRET_KEY",
+          "UPLOADTHING_TOKEN": "UPLOADTHING_TOKEN"
+        }
+      },
+      "marketing": {
+        "fromSecrets": {}
+      }
+    }
+  },
+  "secrets": {
+    "required": [
+      "NEON_API_KEY",
+      "NEON_PROJECT_ID",
+      "CUSTOMER_CLERK_SECRET_KEY",
+      "CUSTOMER_CLERK_PUBLISHABLE_KEY",
+      "CUSTOMER_CLERK_CREATE_USER_WEBHOOK_SECRET",
+      "CUSTOMER_CLERK_MANAGE_SESSION_WEBHOOK_SECRET",
+      "ADMIN_CLERK_SECRET_KEY",
+      "ADMIN_CLERK_PUBLISHABLE_KEY",
+      "ADMIN_CLERK_CREATE_USER_WEBHOOK_SECRET",
+      "STRIPE_SECRET_KEY"
+    ],
+    "optional": [
+      "UPLOADTHING_TOKEN"
+    ]
+  },
+  "db": {
+    "parentBranch": "bloom-empty",
+    "branchPrefix": "bloom-",
+    "database": "neondb",
+    "role": "neondb_owner",
+    "expiresHours": 24,
+    "migrate": [
+      "npx",
+      "prisma",
+      "migrate",
+      "deploy",
+      "--schema",
+      "packages/db/prisma/schema.prisma"
+    ],
+    "seed": [
+      "seed/run.ts"
+    ]
+  },
+  "safety": {
+    "prodHosts": [
+      "ep-falling-rain-a4oq1lac*",
+      "ep-curly-block-a4atb5x8*"
+    ],
+    "protectedBranches": [
+      "main",
+      "dev"
+    ],
+    "requireClerkTestKey": true,
+    "requireStripeTestKey": true
+  },
+  "apps": {
+    "web": {
+      "cwd": "apps/client-web",
+      "portOffset": 0,
+      "readyPath": "/sign-in",
+      "signInPath": "/sign-in",
+      "startPath": "/",
+      "clerk": "customer",
+      "stripeWebhookPath": "/api/webhook/stripe",
+      "clerkWebhookPath": "/api/webhook/clerk-create-user"
+    },
+    "admin": {
+      "cwd": "apps/admin-portal",
+      "portOffset": 1,
+      "readyPath": "/sign-in",
+      "signInPath": "/sign-in",
+      "startPath": "/",
+      "clerk": "admin",
+      "clerkWebhookPath": "/api/webhook/clerk-create-user"
+    },
+    "marketing": {
+      "cwd": "apps/marketing-site",
+      "portOffset": 2,
+      "readyPath": "/",
+      "startPath": "/"
+    }
+  },
+  "qa": {
+    "web": "https://app-qa.eboxsecure.com",
+    "admin": "https://admin-qa.eboxsecure.com"
+  },
+  "mobile": {
+    "metroPort": 8081,
+    "customer": {
+      "cwd": "apps/client-mobile",
+      "bundleId": "com.eboxsecure.eboxsecureclient",
+      "api": "web",
+      "clerk": "customer",
+      "scheme": "EboxSecure"
+    },
+    "scanner": {
+      "cwd": "apps/mobile-scanner",
+      "bundleId": "com.eboxsecure.eboxsecuremobilescanner",
+      "api": "admin",
+      "clerk": "admin",
+      "scheme": "EboxSecureMobileScanner"
+    }
+  },
+  "actorPassword": "Bloom-Verify-2026!",
+  "samplePortraitUrl": "https://09tirst2mc.ufs.sh/f/1PQ4LVe6SskYAvj5xLFJiftc10sxLqolCz4gIehvBZUDpFKn",
+  "actors": {
+    "customerA": {
+      "instance": "customer",
+      "kind": "customer",
+      "firstName": "Avery",
+      "lastName": "Bloomtest",
+      "plan": "basic_plus",
+      "onboarded": true,
+      "location": 1,
+      "phone": "+13175550101"
+    },
+    "customerB": {
+      "instance": "customer",
+      "kind": "customer",
+      "firstName": "Blake",
+      "lastName": "Bloomtest",
+      "plan": "basic",
+      "onboarded": true,
+      "location": 2,
+      "phone": "+13175550102"
+    },
+    "newcomer": {
+      "instance": "customer",
+      "kind": "customer",
+      "firstName": "Nico",
+      "lastName": "Bloomtest",
+      "phone": "+13175550103"
+    },
+    "corporate": {
+      "instance": "admin",
+      "kind": "corporate",
+      "firstName": "Corin",
+      "lastName": "Bloomtest"
+    },
+    "manager": {
+      "instance": "admin",
+      "kind": "manager",
+      "firstName": "Morgan",
+      "lastName": "Bloomtest",
+      "location": 1
+    },
+    "associate": {
+      "instance": "admin",
+      "kind": "associate",
+      "firstName": "Ash",
+      "lastName": "Bloomtest",
+      "location": 1
+    },
+    "associateB": {
+      "instance": "admin",
+      "kind": "associate",
+      "firstName": "Bailey",
+      "lastName": "Bloomtest",
+      "location": 2
+    }
+  }
+}

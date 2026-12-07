@@ -32,6 +32,7 @@ export default function AddTrustedContactModal({
       utils.trustedContacts.getSentPendingInvitations.invalidate();
       setEmail("");
       setShowConfirmation(false);
+      setIsSubmitting(false);
       onClose();
       Alert.alert("Success", `Invitation sent to ${email}`);
     },
@@ -107,11 +108,16 @@ export default function AddTrustedContactModal({
                     keyboardType="email-address"
                     autoCapitalize="none"
                     autoCorrect={false}
+                    returnKeyType="next"
+                    onSubmitEditing={handleNext}
                     className="w-full rounded-lg border border-gray-300 px-3 py-3 text-base"
                   />
                 </View>
 
-                <View className="mt-auto">
+                {/* Sits right under the field, not pinned to the bottom: in a
+                    pageSheet modal KeyboardAvoidingView under-measures the
+                    keyboard overlap, which left a bottom button hidden. */}
+                <View>
                   <Button
                     onPress={handleNext}
                     disabled={!isValidEmail}

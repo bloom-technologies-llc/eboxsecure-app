@@ -131,7 +131,7 @@ export function Footer() {
                 <ul role="list" className="mt-6 space-y-4">
                   <li>
                     <p className="text-sm leading-6 text-muted-foreground">
-                      123 Main Street
+                      1964 Rhettsbury St
                       <br />
                       Carmel, IN 46032
                     </p>

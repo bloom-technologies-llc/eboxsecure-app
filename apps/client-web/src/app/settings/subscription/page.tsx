@@ -1,3 +1,4 @@
+import ProtectPage from "@/app/protect-page";
 import SettingsLayout from "@/components/settings-layout";
 import { Crown } from "lucide-react";
 
@@ -8,7 +9,8 @@ import CancellationBanner from "./cancellation-banner";
 import CurrentPlanOverview from "./current-plan-overview";
 import PricingPlans from "./pricing-plans";
 
-export default function SubscriptionPage() {
+export default async function SubscriptionPage() {
+  await ProtectPage();
   return (
     <SettingsLayout>
       <div className="space-y-6">
