@@ -881,7 +881,7 @@ export const analyticsRouter = createTRPCRouter({
           Array<{ total_revenue: number; package_count: number }>
         >`
           SELECT 
-            SUM(total) as total_revenue,
+            SUM(CASE WHEN total >= 0 THEN total ELSE 0 END) as total_revenue,
             COUNT(*) as package_count
           FROM "Order"
           WHERE "deliveredDate" >= ${dateRange.from}
@@ -953,7 +953,7 @@ export const analyticsRouter = createTRPCRouter({
           Array<{ total_revenue: number; package_count: number }>
         >`
           SELECT 
-            SUM(total) as total_revenue,
+            SUM(CASE WHEN total >= 0 THEN total ELSE 0 END) as total_revenue,
             COUNT(*) as package_count
           FROM "Order"
           WHERE "deliveredDate" >= ${previousPeriodStart}
@@ -1713,7 +1713,7 @@ export const analyticsRouter = createTRPCRouter({
                 }>
               >`
                 SELECT 
-                  SUM(total) as total_revenue,
+                  SUM(CASE WHEN total >= 0 THEN total ELSE 0 END) as total_revenue,
                   COUNT(*) as package_count
                 FROM "Order"
                 WHERE "deliveredDate" >= ${dateRange.from}
@@ -1728,7 +1728,7 @@ export const analyticsRouter = createTRPCRouter({
                 }>
               >`
                 SELECT 
-                  SUM(total) as total_revenue,
+                  SUM(CASE WHEN total >= 0 THEN total ELSE 0 END) as total_revenue,
                   COUNT(*) as package_count
                 FROM "Order"
                 WHERE "deliveredDate" >= ${dateRange.from}

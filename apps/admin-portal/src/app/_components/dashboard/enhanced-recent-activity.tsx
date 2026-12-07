@@ -280,7 +280,7 @@ export function EnhancedRecentActivity({
                         </div>
                       )}
 
-                      {activity.revenue && (
+                      {activity.revenue !== undefined && activity.revenue > 0 && (
                         <div className="flex items-center gap-1">
                           <TrendingUp className="h-3 w-3" />
                           <span>${activity.revenue.toFixed(2)}</span>

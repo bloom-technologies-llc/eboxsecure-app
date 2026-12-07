@@ -227,12 +227,23 @@ export const subscriptionRouter = createTRPCRouter({
         // Map existing subscription items to new prices
         // This follows the pattern from Stripe docs: items should have id and price
         const subscriptionItems = currentSubscription.items.data.map(
-          (item, index) => {
-            // Find corresponding target price by index or lookup key
-            const targetPrice = targetPrices.data[index];
-            if (!targetPrice) {
+          (item) => {
+            // Match each item to the target price with the same role (base fee,
+            // _allowance meter or _overdue_holding meter). Neither list's order
+            // is guaranteed, so pairing by position could put a meter price on
+            // the base-fee item.
+            const currentKey = item.price.lookup_key ?? "";
+            const suffix = currentKey.endsWith("_overdue_holding")
+              ? "_overdue_holding"
+              : currentKey.endsWith("_allowance")
+                ? "_allowance"
+                : "";
+            const targetPrice = targetPrices.data.find(
+              (p) => p.lookup_key === lookupKey + suffix,
+            );
+            if (!currentKey || !targetPrice) {
               throw new Error(
-                `No target price found for subscription item ${item.id}`,
+                `No target price found for subscription item ${item.id} (${currentKey || "no lookup key"})`,
               );
             }
 
