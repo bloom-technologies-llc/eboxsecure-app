@@ -247,7 +247,21 @@ export const subscriptionRouter = createTRPCRouter({
           },
         );
 
-        // if user has any downgrades scheduled, cancel them
+        // error_if_incomplete: if the prorated invoice can't be paid now
+        // (decline, 3-D Secure required), Stripe rejects the change instead of
+        // applying it and leaving the subscription past_due.
+        const updatedSubscription = await stripe.subscriptions.update(
+          subscriptionData.subscriptionId,
+          {
+            items: subscriptionItems,
+            proration_behavior: "always_invoice",
+            proration_date: proration_date,
+            payment_behavior: "error_if_incomplete",
+          },
+        );
+
+        // if user has any downgrades scheduled, cancel them. Done only after the
+        // upgrade succeeded so a failed payment keeps the scheduled downgrade.
         const schedules = await stripe.subscriptionSchedules.list({
           customer: customerId,
         });
@@ -259,15 +273,6 @@ export const subscriptionRouter = createTRPCRouter({
             }
           }
         }
-
-        const updatedSubscription = await stripe.subscriptions.update(
-          subscriptionData.subscriptionId,
-          {
-            items: subscriptionItems,
-            proration_behavior: "always_invoice",
-            proration_date: proration_date,
-          },
-        );
 
         const notificationService = new NotificationService(ctx.db);
         await notificationService.send({
@@ -285,6 +290,15 @@ export const subscriptionRouter = createTRPCRouter({
           subscription: updatedSubscription,
         };
       } catch (error) {
+        // Declines and 3-D Secure (code subscription_payment_intent_requires_action)
+        // both arrive as StripeCardError; the plan was left unchanged.
+        if (error instanceof Stripe.errors.StripeCardError) {
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message:
+              "Your card couldn't be charged for this change. Update your payment method in Manage Billing and try again.",
+          });
+        }
         if (error instanceof Stripe.errors.StripeError) {
           throw new TRPCError({
             code: "INTERNAL_SERVER_ERROR",
@@ -829,11 +843,20 @@ const createStripeSession = async (lookupKey: string) => {
     const parsedSubscriptionData =
       subscriptionDataSchema.safeParse(subscriptionDataKv);
     const subscriptionData = parsedSubscriptionData.data;
-    if (subscriptionData?.status === "active") {
+    // Only allow a new checkout when there is no live subscription. past_due,
+    // unpaid and incomplete subscriptions still exist in Stripe, so a second
+    // checkout would double-bill the customer.
+    if (
+      subscriptionData &&
+      !["canceled", "incomplete_expired", "none"].includes(
+        subscriptionData.status,
+      )
+    ) {
       console.error("Customer is already subscribed");
       throw new TRPCError({
         code: "BAD_REQUEST",
-        message: "Customer is already subscribed",
+        message:
+          "You already have a subscription on this account, so a new one can't be started. Update your payment method or contact support to restore it.",
       });
     }
   }

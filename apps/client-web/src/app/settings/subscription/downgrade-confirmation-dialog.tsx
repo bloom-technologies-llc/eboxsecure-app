@@ -16,6 +16,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@ebox/ui/dialog";
+import { toast } from "@ebox/ui/hooks/use-toast";
 
 interface DowngradeConfirmationDialogProps {
   targetPlan: {
@@ -49,6 +50,12 @@ export function DowngradeConfirmationDialog({
         setIsOpen(false);
         router.refresh();
         void utils.subscription.getCurrentPlan.invalidate();
+      },
+      onError: (error) => {
+        toast({
+          variant: "destructive",
+          description: error.message,
+        });
       },
     });
 

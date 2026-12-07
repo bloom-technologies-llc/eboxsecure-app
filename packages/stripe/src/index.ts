@@ -353,7 +353,7 @@ export function getScheduledChangeType(
 }
 
 /**
- * Check if user has a valid subscription (status: "active")
+ * Check if user has a valid subscription (status: "active" or "past_due")
  * Valid even if cancelAtPeriodEnd=true, as long as still in billing period
  */
 export async function hasValidSubscription(stripeCustomerId: string) {
@@ -369,7 +369,11 @@ export async function hasValidSubscription(stripeCustomerId: string) {
 
   const subscriptionData = parsedSubData.data;
 
-  return subscriptionData.status === "active";
+  // past_due keeps access while Stripe retries the failed payment.
+  return (
+    subscriptionData.status === "active" ||
+    subscriptionData.status === "past_due"
+  );
 }
 
 /**

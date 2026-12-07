@@ -1,3 +1,4 @@
+import ProtectPage from "@/app/protect-page";
 import SettingsLayout from "@/components/settings-layout";
 import { BarChart3, Calendar, Clock, Package, TrendingUp } from "lucide-react";
 
@@ -12,7 +13,8 @@ import {
 import { UsageCard } from "./usage-card";
 import UsageHistoryTable from "./usage-history-table";
 
-export default function UsagePage() {
+export default async function UsagePage() {
+  await ProtectPage();
   return (
     <SettingsLayout>
       <div className="space-y-6">
