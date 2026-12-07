@@ -177,9 +177,11 @@ export default function Page() {
                   {order.total === -1 ? "N/A" : `$${order.total}`}
                 </Text>
               </View>
-              <View className="flex flex-row justify-between border border-[#e4e4e7] px-6 py-5">
+              <View className="flex flex-row justify-between gap-3 border border-[#e4e4e7] px-6 py-5">
                 <Text className="text-[#333333]">Customer Email</Text>
-                <Text className="text-[#333333]">{order.customer.email}</Text>
+                <Text className="flex-1 text-right text-[#333333]">
+                  {order.customer.email}
+                </Text>
               </View>
               <View className="flex flex-row justify-between border border-t-0 border-[#e4e4e7] px-6 py-5">
                 <Text className="text-[#333333]">Customer Phone Number</Text>

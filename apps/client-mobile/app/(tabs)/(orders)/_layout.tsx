@@ -6,6 +6,8 @@ export default function Layout() {
       <Stack.Screen
         name="index"
         options={{
+          // Hidden header, but the title is still the back label on details.
+          title: "Orders",
           headerShown: false,
         }}
       />
