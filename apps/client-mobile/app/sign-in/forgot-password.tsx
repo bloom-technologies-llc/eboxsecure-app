@@ -81,11 +81,11 @@ const ForgotPasswordPage = () => {
         await setActive({ session: attemptedReset.createdSessionId });
         router.replace("/");
       } else {
-        setError("Error: unable to reset password. Pleas try again later.");
+        setError("Error: unable to reset password. Please try again later.");
         console.error(JSON.stringify(attemptedReset, null, 2));
       }
     } catch (err) {
-      setError("Error: unable to reset password. Pleas try again later.");
+      setError("Error: unable to reset password. Please try again later.");
       console.error(JSON.stringify(err, null, 2));
     }
   }
