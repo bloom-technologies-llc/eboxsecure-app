@@ -1,0 +1,6 @@
+{
+  "sql": "select id, email, processed from \"PendingTrustedContactInvitation\"",
+  "rows": [],
+  "rowCount": 0,
+  "truncated": false
+}
