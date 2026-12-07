@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
 interface OrderSummaryCardProps {
   order: {
     id: number;
@@ -26,9 +30,14 @@ function orderStatus(order: OrderSummaryCardProps["order"]) {
   return { label: "Ordered", className: "bg-blue-100 text-blue-800" };
 }
 
-const formatDate = (date: Date | null) => (date ? date.toLocaleString() : "—");
 
 export default function OrderSummaryCard({ order }: OrderSummaryCardProps) {
+  // Format in the viewer's time zone. Rendering on the server would print UTC,
+  // which put late-evening pickups on the next day.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const formatDate = (date: Date | null) =>
+    date ? (mounted ? new Date(date).toLocaleString() : "") : "—";
   const status = orderStatus(order);
   const rows: [string, string][] = [
     [
