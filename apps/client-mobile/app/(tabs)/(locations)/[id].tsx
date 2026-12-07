@@ -271,7 +271,9 @@ export default function LocationDetailPage() {
                           <View className="flex-row items-center">
                             <CurrencyDollar size={12} color="#6b7280" />
                             <Text className="ml-1 text-sm text-gray-600">
-                              ${order.total.toFixed(2)}
+                              {order.total === -1
+                                ? "N/A"
+                                : `$${order.total.toFixed(2)}`}
                             </Text>
                           </View>
                           {order.deliveredDate && (

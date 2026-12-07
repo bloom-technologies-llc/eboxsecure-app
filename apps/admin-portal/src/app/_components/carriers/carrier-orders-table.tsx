@@ -199,7 +199,9 @@ export default function CarrierOrdersTable({
                     : order.customer.email || "Unknown Customer"}
                 </TableCell>
                 <TableCell>{order.shippedLocation.name}</TableCell>
-                <TableCell>${order.total.toFixed(2)}</TableCell>
+                <TableCell>
+                  {order.total === -1 ? "N/A" : `$${order.total.toFixed(2)}`}
+                </TableCell>
                 <TableCell>
                   {format(new Date(order.createdAt), "MMM dd, yyyy")}
                 </TableCell>
