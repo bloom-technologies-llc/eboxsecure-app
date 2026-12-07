@@ -849,8 +849,11 @@ function walkEvidence(dir: string): string[] {
 }
 
 async function cmdPublish(flags: Record<string, any>) {
-  const { sha, dirty } = gitState()
-  if (dirty) throw envFail('DIRTY_TREE', 'The git tree is dirty; evidence belongs to one commit', 'Commit first, then run /bloom-verify and publish')
+  const state = gitState()
+  // `publish <sha>` publishes the evidence of an earlier commit on this branch.
+  const sha: string = flags.ids[0] ? git('rev-parse', flags.ids[0]) : state.sha
+  if (!sha) throw usageFail(`Unknown commit ${flags.ids[0]}`)
+  if (state.dirty) throw envFail('DIRTY_TREE', 'The git tree is dirty; evidence belongs to one commit', 'Commit first, then run /bloom-verify and publish')
   const source = path.join(EVIDENCE, sha)
   const checked = spawnSync(path.join(BLOOM, 'check-evidence.sh'), [source], { encoding: 'utf8' })
   if (checked.status !== 0) throw envFail('EVIDENCE_INCOMPLETE', `The evidence for ${sha.slice(0, 8)} is incomplete: ${checked.stderr.trim()}`, 'Run /bloom-verify first')
