@@ -263,10 +263,10 @@ export function EnhancedRecentActivity({
                         <span>{activity.location}</span>
                       </div>
 
-                      {activity.customerId && (
+                      {activity.customerName && (
                         <div className="flex items-center gap-1">
                           <User className="h-3 w-3" />
-                          <span>{activity.customerId}</span>
+                          <span>{activity.customerName}</span>
                         </div>
                       )}
 

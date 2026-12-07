@@ -13,6 +13,11 @@ const analyticsInputSchema = z.object({
 });
 
 // Type definitions for activity data
+// Scanned-in orders have no store order number; their vendorOrderId is an
+// internal placeholder ("DEFAULT_<customerId>..."), so show our order id.
+const orderNumber = (id: number, vendorOrderId: string) =>
+  vendorOrderId.startsWith("DEFAULT_") ? String(id) : vendorOrderId;
+
 export interface ActivityItem {
   id: string;
   type: "delivery" | "pickup" | "processing" | "alert";
@@ -21,6 +26,7 @@ export interface ActivityItem {
   location: string;
   locationId: number;
   customerId: string | null;
+  customerName: string | null;
   timestamp: Date;
   status: "completed" | "ready" | "warning";
   priority: "normal" | "medium" | "high";
@@ -526,6 +532,7 @@ export const analyticsRouter = createTRPCRouter({
           Array<{
             id: number;
             customer_id: string;
+            customer_name: string | null;
             vendor_order_id: string;
             total: number;
             delivered_date: Date;
@@ -536,6 +543,7 @@ export const analyticsRouter = createTRPCRouter({
           SELECT 
             o.id,
             o."customerId" as customer_id,
+            COALESCE(NULLIF(TRIM(CONCAT(c."firstName", ' ', c."lastName")), ''), c.email) as customer_name,
             o."vendorOrderId" as vendor_order_id,
             o.total,
             o."deliveredDate" as delivered_date,
@@ -543,6 +551,7 @@ export const analyticsRouter = createTRPCRouter({
             l.name as location_name
           FROM "Order" o
           JOIN "Location" l ON o."shippedLocationId" = l.id
+          LEFT JOIN "CustomerAccount" c ON c.id = o."customerId"
           WHERE o."deliveredDate" IS NOT NULL
             ${locationId ? Prisma.sql`AND o."shippedLocationId" = ${locationId}` : Prisma.empty}
           ORDER BY o."deliveredDate" DESC
@@ -554,10 +563,11 @@ export const analyticsRouter = createTRPCRouter({
             id: `delivery-${delivery.id}`,
             type: "delivery" as const,
             title: "Package Delivered",
-            description: `Order #${delivery.vendor_order_id} delivered`,
+            description: `Order #${orderNumber(delivery.id, delivery.vendor_order_id)} delivered`,
             location: delivery.location_name,
             locationId: delivery.location_id,
             customerId: delivery.customer_id,
+            customerName: delivery.customer_name,
             timestamp: delivery.delivered_date,
             status: "completed" as const,
             priority: "normal" as const,
@@ -574,6 +584,7 @@ export const analyticsRouter = createTRPCRouter({
           Array<{
             id: number;
             customer_id: string;
+            customer_name: string | null;
             vendor_order_id: string;
             total: number;
             picked_up_at: Date;
@@ -585,6 +596,7 @@ export const analyticsRouter = createTRPCRouter({
           SELECT 
             o.id,
             o."customerId" as customer_id,
+            COALESCE(NULLIF(TRIM(CONCAT(c."firstName", ' ', c."lastName")), ''), c.email) as customer_name,
             o."vendorOrderId" as vendor_order_id,
             o.total,
             o."pickedUpAt" as picked_up_at,
@@ -593,6 +605,7 @@ export const analyticsRouter = createTRPCRouter({
             l.name as location_name
           FROM "Order" o
           JOIN "Location" l ON o."shippedLocationId" = l.id
+          LEFT JOIN "CustomerAccount" c ON c.id = o."customerId"
           WHERE o."pickedUpAt" IS NOT NULL
             ${locationId ? Prisma.sql`AND o."shippedLocationId" = ${locationId}` : Prisma.empty}
           ORDER BY o."pickedUpAt" DESC
@@ -604,10 +617,11 @@ export const analyticsRouter = createTRPCRouter({
             id: `pickup-${pickup.id}`,
             type: "pickup" as const,
             title: "Package Picked Up",
-            description: `Order #${pickup.vendor_order_id} collected by customer`,
+            description: `Order #${orderNumber(pickup.id, pickup.vendor_order_id)} collected by customer`,
             location: pickup.location_name,
             locationId: pickup.location_id,
             customerId: pickup.customer_id,
+            customerName: pickup.customer_name,
             timestamp: pickup.picked_up_at,
             status: "completed" as const,
             priority: "normal" as const,
@@ -624,6 +638,7 @@ export const analyticsRouter = createTRPCRouter({
           Array<{
             id: number;
             customer_id: string;
+            customer_name: string | null;
             vendor_order_id: string;
             total: number;
             processed_at: Date;
@@ -634,6 +649,7 @@ export const analyticsRouter = createTRPCRouter({
           SELECT 
             o.id,
             o."customerId" as customer_id,
+            COALESCE(NULLIF(TRIM(CONCAT(c."firstName", ' ', c."lastName")), ''), c.email) as customer_name,
             o."vendorOrderId" as vendor_order_id,
             o.total,
             o."processedAt" as processed_at,
@@ -641,6 +657,7 @@ export const analyticsRouter = createTRPCRouter({
             l.name as location_name
           FROM "Order" o
           JOIN "Location" l ON o."shippedLocationId" = l.id
+          LEFT JOIN "CustomerAccount" c ON c.id = o."customerId"
           WHERE o."processedAt" IS NOT NULL
             ${locationId ? Prisma.sql`AND o."shippedLocationId" = ${locationId}` : Prisma.empty}
           ORDER BY o."processedAt" DESC
@@ -652,10 +669,11 @@ export const analyticsRouter = createTRPCRouter({
             id: `processing-${process.id}`,
             type: "processing" as const,
             title: "Package Processed",
-            description: `Order #${process.vendor_order_id} ready for pickup`,
+            description: `Order #${orderNumber(process.id, process.vendor_order_id)} ready for pickup`,
             location: process.location_name,
             locationId: process.location_id,
             customerId: process.customer_id,
+            customerName: process.customer_name,
             timestamp: process.processed_at,
             status: "ready" as const,
             priority: "normal" as const,
@@ -707,6 +725,7 @@ export const analyticsRouter = createTRPCRouter({
             location: location.location_name,
             locationId: location.location_id,
             customerId: null,
+            customerName: null,
             timestamp: new Date(),
             status: "warning" as const,
             priority:
@@ -724,6 +743,7 @@ export const analyticsRouter = createTRPCRouter({
           Array<{
             id: number;
             customer_id: string;
+            customer_name: string | null;
             vendor_order_id: string;
             delivered_date: Date;
             location_id: number;
@@ -734,6 +754,7 @@ export const analyticsRouter = createTRPCRouter({
           SELECT 
             o.id,
             o."customerId" as customer_id,
+            COALESCE(NULLIF(TRIM(CONCAT(c."firstName", ' ', c."lastName")), ''), c.email) as customer_name,
             o."vendorOrderId" as vendor_order_id,
             o."deliveredDate" as delivered_date,
             l.id as location_id,
@@ -741,6 +762,7 @@ export const analyticsRouter = createTRPCRouter({
             EXTRACT(EPOCH FROM (NOW()::timestamp - o."deliveredDate"::timestamp))::float / 3600 as hours_since_delivery
           FROM "Order" o
           JOIN "Location" l ON o."shippedLocationId" = l.id
+          LEFT JOIN "CustomerAccount" c ON c.id = o."customerId"
           WHERE o."deliveredDate" IS NOT NULL
             AND o."pickedUpAt" IS NULL
             AND o."deliveredDate"::timestamp < (NOW() - INTERVAL '48 hours')::timestamp
@@ -757,10 +779,11 @@ export const analyticsRouter = createTRPCRouter({
             id: `alert-delayed-${delayed.id}`,
             type: "alert" as const,
             title: "Delayed Pickup Alert",
-            description: `Order #${delayed.vendor_order_id} awaiting pickup for ${daysDelayed} days`,
+            description: `Order #${orderNumber(delayed.id, delayed.vendor_order_id)} awaiting pickup for ${daysDelayed} days`,
             location: delayed.location_name,
             locationId: delayed.location_id,
             customerId: delayed.customer_id,
+            customerName: delayed.customer_name,
             timestamp: new Date(),
             status: "warning" as const,
             priority: daysDelayed > 7 ? ("high" as const) : ("medium" as const),

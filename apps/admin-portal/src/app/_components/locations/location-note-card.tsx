@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Pencil, Trash2 } from "lucide-react";
 
 import type { RouterOutputs } from "@ebox/admin-api";
@@ -36,6 +37,7 @@ export default function LocationNoteCard({
   locationId,
 }: LocationNoteCardProps) {
   const [isEditing, setIsEditing] = useState(false);
+  const router = useRouter();
   const { toast } = useToast();
   const utils = api.useUtils();
 
@@ -48,6 +50,7 @@ export default function LocationNoteCard({
         });
         utils.locations.locationNotes.query.invalidate({ locationId });
         utils.locations.getLocationDetails.invalidate({ locationId });
+        router.refresh();
       },
       onError: (error) => {
         toast({

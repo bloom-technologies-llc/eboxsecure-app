@@ -110,10 +110,9 @@ export default function PickupQRScanner({ isOpen, onClose }: QRScannerProps) {
 
   const processPickup = () => {
     if (userInfo?.authorized !== true) return;
-    const { orderId, customerId } = userInfo;
     processOrderPickup({
-      orderId,
-      customerId,
+      orderId: userInfo.orderId,
+      pickupToken: qrCodeInput,
     });
   };
 

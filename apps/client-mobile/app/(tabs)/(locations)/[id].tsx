@@ -262,13 +262,18 @@ export default function LocationDetailPage() {
                     <View className="flex-row items-start justify-between">
                       <View className="flex-1">
                         <Text className="font-medium text-gray-900">
-                          Order #{order.vendorOrderId}
+                          Order #
+                          {order.vendorOrderId.startsWith("DEFAULT_")
+                            ? order.id
+                            : order.vendorOrderId}
                         </Text>
                         <View className="mt-2 flex-row items-center gap-4">
                           <View className="flex-row items-center">
                             <CurrencyDollar size={12} color="#6b7280" />
                             <Text className="ml-1 text-sm text-gray-600">
-                              ${order.total.toFixed(2)}
+                              {order.total === -1
+                                ? "N/A"
+                                : `$${order.total.toFixed(2)}`}
                             </Text>
                           </View>
                           {order.deliveredDate && (
