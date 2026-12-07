@@ -1,8 +1,9 @@
 "use client";
 
 import type { SubscriptionType } from "@prisma/client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { keepPreviousData } from "@tanstack/react-query";
 import {
   ArrowDown,
   ArrowUp,
@@ -70,6 +71,7 @@ export default function CustomersTable({ className }: CustomersTableProps) {
   const [sortBy, setSortBy] = useState<SortField>("createdAt");
   const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
   const [searchTerm, setSearchTerm] = useState("");
+  const [search, setSearch] = useState("");
   const [selectAll, setSelectAll] = useState(false);
   const [selectedCustomers, setSelectedCustomers] = useState<Set<string>>(
     new Set(),
@@ -79,52 +81,38 @@ export default function CustomersTable({ className }: CustomersTableProps) {
 
   const router = useRouter();
 
-  // Fetch customers data with pagination
+  // Debounce typing so we don't query on every keystroke.
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setSearch(searchTerm.trim());
+      setCurrentPage(1);
+    }, 300);
+    return () => clearTimeout(timeout);
+  }, [searchTerm]);
+
+  // Search and subscription filtering happen server-side so they cover every
+  // customer, not just the current page.
   const {
     data: customersData,
     isLoading,
     error,
-  } = api.customers.getAllCustomers.useQuery({
-    page: currentPage,
-    limit: pageSize,
-  });
+  } = api.customers.getAllCustomers.useQuery(
+    {
+      page: currentPage,
+      limit: pageSize,
+      search: search || undefined,
+      subscriptions:
+        selectedSubscriptions.length > 0 ? selectedSubscriptions : undefined,
+    },
+    { placeholderData: keepPreviousData },
+  );
 
   const customers = customersData?.customers || [];
   const pagination = customersData?.pagination;
 
-  // Transform and filter data (now only client-side filtering for search and subscription)
+  // Sort the current page client-side.
   const processedCustomers = useMemo(() => {
-    if (!customers) return [];
-
-    let filtered = customers.filter((customer) => {
-      // Filter by subscription
-      if (
-        selectedSubscriptions.length > 0 &&
-        (!customer.subscription ||
-          !selectedSubscriptions.includes(customer.subscription))
-      ) {
-        return false;
-      }
-
-      // Filter by search term
-      if (searchTerm) {
-        const searchLower = searchTerm.toLowerCase();
-        const fullName =
-          `${customer.firstName || ""} ${customer.lastName || ""}`.toLowerCase();
-        const email = (customer.email || "").toLowerCase();
-        const phone = (customer.phoneNumber || "").toLowerCase();
-
-        if (
-          !fullName.includes(searchLower) &&
-          !email.includes(searchLower) &&
-          !phone.includes(searchLower)
-        ) {
-          return false;
-        }
-      }
-
-      return true;
-    });
+    const filtered = [...customers];
 
     // Apply sorting
     filtered.sort((a, b) => {
@@ -167,7 +155,7 @@ export default function CustomersTable({ className }: CustomersTableProps) {
     });
 
     return filtered;
-  }, [customers, selectedSubscriptions, searchTerm, sortBy, sortDirection]);
+  }, [customers, sortBy, sortDirection]);
 
   const handleSubscriptionFilterChange = (
     subscription: SubscriptionType,
