@@ -1,12 +1,7 @@
 import type { PhoneNumberResource } from "@clerk/types";
 import { useState } from "react";
-import {
-  SafeAreaView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Text, TextInput, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import BackBreadcrumb from "@/components/ui/BackBreadcrumb";
 import { showToast } from "@/utils/toast";

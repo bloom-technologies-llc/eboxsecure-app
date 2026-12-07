@@ -8,6 +8,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 import { api } from "../../trpc/react";
 import { Button } from "../ui/Button";
@@ -70,112 +71,117 @@ export default function AddTrustedContactModal({
       presentationStyle="pageSheet"
       onRequestClose={handleClose}
     >
-      <KeyboardAvoidingView
-        className="flex-1"
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      <SafeAreaView
+        edges={Platform.OS === "android" ? ["top", "bottom"] : []}
+        style={{ flex: 1, backgroundColor: "#ffffff" }}
       >
-        <View className="flex-1 bg-white">
-          {/* Header */}
-          <View className="border-b border-gray-200 px-4 py-4">
-            <View className="flex-row items-center justify-between">
-              <Text className="text-xl font-semibold">
-                {showConfirmation
-                  ? "Confirm Invitation"
-                  : "Add Trusted Contact"}
-              </Text>
-              <Button onPress={handleClose} variant="outline" size="sm">
-                Cancel
-              </Button>
-            </View>
-          </View>
-
-          <View className="flex-1 px-4 py-6">
-            {!showConfirmation ? (
-              <>
-                <Text className="mb-4 text-gray-600">
-                  Add someone who can view your orders and pick up packages on
-                  your behalf.
+        <KeyboardAvoidingView
+          className="flex-1"
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+        >
+          <View className="flex-1 bg-white">
+            {/* Header */}
+            <View className="border-b border-gray-200 px-4 py-4">
+              <View className="flex-row items-center justify-between">
+                <Text className="text-xl font-semibold">
+                  {showConfirmation
+                    ? "Confirm Invitation"
+                    : "Add Trusted Contact"}
                 </Text>
+                <Button onPress={handleClose} variant="outline" size="sm">
+                  Cancel
+                </Button>
+              </View>
+            </View>
 
-                <View className="mb-6">
-                  <Text className="mb-2 text-base font-medium">
-                    Email Address
+            <View className="flex-1 px-4 py-6">
+              {!showConfirmation ? (
+                <>
+                  <Text className="mb-4 text-gray-600">
+                    Add someone who can view your orders and pick up packages on
+                    your behalf.
                   </Text>
-                  <TextInput
-                    value={email}
-                    onChangeText={setEmail}
-                    placeholder="Enter email address"
-                    keyboardType="email-address"
-                    autoCapitalize="none"
-                    autoCorrect={false}
-                    returnKeyType="next"
-                    onSubmitEditing={handleNext}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-3 text-base"
-                  />
-                </View>
 
-                {/* Sits right under the field, not pinned to the bottom: in a
+                  <View className="mb-6">
+                    <Text className="mb-2 text-base font-medium">
+                      Email Address
+                    </Text>
+                    <TextInput
+                      value={email}
+                      onChangeText={setEmail}
+                      placeholder="Enter email address"
+                      keyboardType="email-address"
+                      autoCapitalize="none"
+                      autoCorrect={false}
+                      returnKeyType="next"
+                      onSubmitEditing={handleNext}
+                      className="w-full rounded-lg border border-gray-300 px-3 py-3 text-base"
+                    />
+                  </View>
+
+                  {/* Sits right under the field, not pinned to the bottom: in a
                     pageSheet modal KeyboardAvoidingView under-measures the
                     keyboard overlap, which left a bottom button hidden. */}
-                <View>
-                  <Button
-                    onPress={handleNext}
-                    disabled={!isValidEmail}
-                    variant="default"
-                  >
-                    Next
-                  </Button>
-                </View>
-              </>
-            ) : (
-              <>
-                <View className="mb-6 rounded-lg border border-yellow-200 bg-yellow-50 p-4">
-                  <Text className="mb-2 font-medium text-yellow-800">
-                    Important Notice
-                  </Text>
-                  <Text className="mb-2 text-sm text-yellow-700">
-                    By adding <Text className="font-semibold">{email}</Text> as
-                    a trusted contact, they will be able to:
-                  </Text>
-                  <View className="ml-4">
-                    <Text className="text-sm text-yellow-700">
-                      • View all details of your orders
-                    </Text>
-                    <Text className="text-sm text-yellow-700">
-                      • Generate QR codes to pick up your packages
-                    </Text>
-                    <Text className="text-sm text-yellow-700">
-                      • Access this information until you remove them
-                    </Text>
+                  <View>
+                    <Button
+                      onPress={handleNext}
+                      disabled={!isValidEmail}
+                      variant="default"
+                    >
+                      Next
+                    </Button>
                   </View>
-                </View>
+                </>
+              ) : (
+                <>
+                  <View className="mb-6 rounded-lg border border-yellow-200 bg-yellow-50 p-4">
+                    <Text className="mb-2 font-medium text-yellow-800">
+                      Important Notice
+                    </Text>
+                    <Text className="mb-2 text-sm text-yellow-700">
+                      By adding <Text className="font-semibold">{email}</Text>{" "}
+                      as a trusted contact, they will be able to:
+                    </Text>
+                    <View className="ml-4">
+                      <Text className="text-sm text-yellow-700">
+                        • View all details of your orders
+                      </Text>
+                      <Text className="text-sm text-yellow-700">
+                        • Generate QR codes to pick up your packages
+                      </Text>
+                      <Text className="text-sm text-yellow-700">
+                        • Access this information until you remove them
+                      </Text>
+                    </View>
+                  </View>
 
-                <Text className="mb-6 text-gray-600">
-                  They will receive a notification to accept this invitation.
-                </Text>
+                  <Text className="mb-6 text-gray-600">
+                    They will receive a notification to accept this invitation.
+                  </Text>
 
-                <View className="mt-auto gap-4 space-y-3">
-                  <Button
-                    onPress={() => setShowConfirmation(false)}
-                    disabled={isSubmitting}
-                    variant="outline"
-                  >
-                    Back
-                  </Button>
-                  <Button
-                    onPress={handleConfirm}
-                    disabled={isSubmitting}
-                    variant="default"
-                    loading={isSubmitting}
-                  >
-                    {isSubmitting ? "Sending..." : "Send Invitation"}
-                  </Button>
-                </View>
-              </>
-            )}
+                  <View className="mt-auto gap-4 space-y-3">
+                    <Button
+                      onPress={() => setShowConfirmation(false)}
+                      disabled={isSubmitting}
+                      variant="outline"
+                    >
+                      Back
+                    </Button>
+                    <Button
+                      onPress={handleConfirm}
+                      disabled={isSubmitting}
+                      variant="default"
+                      loading={isSubmitting}
+                    >
+                      {isSubmitting ? "Sending..." : "Send Invitation"}
+                    </Button>
+                  </View>
+                </>
+              )}
+            </View>
           </View>
-        </View>
-      </KeyboardAvoidingView>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
     </Modal>
   );
 }

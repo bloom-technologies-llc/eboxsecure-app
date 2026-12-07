@@ -1,6 +1,13 @@
-import React, { useCallback, useMemo, useRef } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   ActivityIndicator,
+  BackHandler,
   Pressable,
   StyleSheet,
   Text,
@@ -39,6 +46,17 @@ const QRModal = ({ orderId }: QRModalProps) => {
     bottomSheetModalRef.current?.dismiss();
   }, []);
 
+  // Android back closes the sheet instead of leaving the app.
+  const [isOpen, setIsOpen] = useState(false);
+  useEffect(() => {
+    if (!isOpen) return;
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      bottomSheetModalRef.current?.dismiss();
+      return true;
+    });
+    return () => sub.remove();
+  }, [isOpen]);
+
   return (
     <View
       style={{ alignSelf: "flex-start" }}
@@ -52,6 +70,7 @@ const QRModal = ({ orderId }: QRModalProps) => {
         ref={bottomSheetModalRef}
         index={1}
         snapPoints={snapPoints}
+        onChange={(index) => setIsOpen(index >= 0)}
         style={styles.container}
       >
         <BottomSheetView
