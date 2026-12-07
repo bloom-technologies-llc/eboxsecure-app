@@ -86,7 +86,7 @@ export default function PortraitPhotoUpload() {
   return (
     <OnboardingLayout
       currentStep={2}
-      totalSteps={3}
+      totalSteps={2}
       title="Verify Your Identity"
       description="Take a portrait photo to complete your account setup. This helps us verify your identity when you pick up your packages."
     >
