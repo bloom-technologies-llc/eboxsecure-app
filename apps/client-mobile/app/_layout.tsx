@@ -1,3 +1,4 @@
+import { Platform } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Toast from "react-native-toast-message";
 import { useFonts } from "expo-font";
@@ -54,8 +55,9 @@ export default function RootLayout() {
                 </BottomSheetModalProvider>
               </GestureHandlerRootView>
               <Toast />
-              {/* The app is light-only, so status bar icons must be dark. */}
-              <StatusBar style="dark" />
+              {/* Android: the app is light-only, so status bar icons must be dark.
+                  iOS keeps its default (light icons over page-sheet pop-ups). */}
+              {Platform.OS === "android" && <StatusBar style="dark" />}
               {/* </ThemeProvider> */}
             </ClerkLoaded>
           </TRPCReactProvider>
