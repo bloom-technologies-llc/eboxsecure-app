@@ -37,7 +37,7 @@ export default function OrderCard({
   const alreadyPickedUp = Boolean(pickedUpAt);
   const orderNumber = vendorOrderId.startsWith("DEFAULT_")
     ? String(id)
-    : vendorOrderId;
+    : vendorOrderId.replace(/^#/, "");
   const { data: qrCode } = api.auth.getAuthorizedPickupToken.useQuery(
     { orderId: id },
     {
@@ -89,7 +89,7 @@ export default function OrderCard({
               </p>
             </div>
             <div className="flex min-w-0 flex-col sm:w-1/4">
-              <p className="truncate text-sm text-[#575959] sm:place-self-end">
+              <p className="break-all text-sm text-[#575959] sm:place-self-end sm:truncate">
                 ORDER #:{" "}
                 {orderNumber.length > 15
                   ? `${orderNumber.slice(0, 15)}...`

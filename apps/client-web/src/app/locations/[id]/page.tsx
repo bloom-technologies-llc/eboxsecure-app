@@ -282,7 +282,7 @@ export default function LocationDetailPage() {
                         Order #
                         {order.vendorOrderId.startsWith("DEFAULT_")
                           ? order.id
-                          : order.vendorOrderId}
+                          : order.vendorOrderId.replace(/^#/, "")}
                       </h3>
                       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
                         {/* Scanned packages have no order total (stored as -1). */}
