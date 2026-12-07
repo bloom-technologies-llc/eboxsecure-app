@@ -95,6 +95,12 @@ async function ensureClerkUser(name: string, actor: Actor) {
     console.error(`seed: created ${actor.instance} user ${externalId}`)
   } else {
     await clerk(actor.instance, 'PATCH', `/users/${user.id}`, { password: cfg.actorPassword, skip_password_checks: true, sign_out_of_other_sessions: false })
+    // Actors are shared by every worktree; undo state a previous run may have
+    // left that changes how sign-in behaves (two-step verification).
+    if (user.two_factor_enabled) {
+      await clerk(actor.instance, 'DELETE', `/users/${user.id}/mfa`)
+      console.error(`seed: turned two-step verification back off for ${externalId}`)
+    }
   }
   return { userId: user.id as string, email }
 }
