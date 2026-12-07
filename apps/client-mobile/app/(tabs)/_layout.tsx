@@ -6,6 +6,7 @@ import { MapPin } from "phosphor-react-native";
 import { api } from "@/trpc/react";
 import { useNotifications } from "@/hooks/useNotifications";
 import { ActivityIndicator, View, Text, TouchableOpacity, StyleSheet, Linking } from "react-native";
+import { WEB_BASE_URL } from "@/utils/web-url";
 
 export default function TabLayout() {
   const { isSignedIn, signOut } = useAuth();
@@ -37,10 +38,9 @@ export default function TabLayout() {
             Please visit{" "}
             <Text 
               style={styles.link} 
-              onPress={() => Linking.openURL("https://app.eboxsecure.com")}
-            // TODO: make link qa/prod
+              onPress={() => Linking.openURL(WEB_BASE_URL)}
             >
-              app.eboxsecure.com
+              {WEB_BASE_URL.replace(/^https?:\/\//, "")}
             </Text>
             {" "}to choose a plan.
           </Text>
