@@ -35,6 +35,9 @@ export default function OrderCard({
   const [showShareDialog, setShowShareDialog] = useState(false);
 
   const alreadyPickedUp = Boolean(pickedUpAt);
+  const orderNumber = vendorOrderId.startsWith("DEFAULT_")
+    ? String(id)
+    : vendorOrderId;
   const { data: qrCode } = api.auth.getAuthorizedPickupToken.useQuery(
     { orderId: id },
     {
@@ -55,7 +58,7 @@ export default function OrderCard({
       {showShareDialog && (
         <ShareOrderDialog
           orderId={id}
-          vendorOrderId={vendorOrderId}
+          vendorOrderId={orderNumber}
           onClose={() => setShowShareDialog(false)}
         />
       )}
@@ -66,36 +69,34 @@ export default function OrderCard({
         key={id}
       >
         <CardHeader className="px-6 py-4">
-          <div className="flex justify-between text-sm">
-            <div className="flex w-1/4 flex-col">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:flex sm:justify-between">
+            <div className="flex min-w-0 flex-col sm:w-1/4">
               <p className="text-sm text-[#575959]">ORDER PLACED</p>
               <p className="text-sm font-medium text-[#575959]">
                 {createdAt.toLocaleDateString()}
               </p>
             </div>
-            <div className="flex w-1/4 flex-col">
+            <div className="flex min-w-0 flex-col sm:w-1/4">
               <p className="text-sm text-[#575959]">TOTAL</p>
               <p className="text-sm font-medium text-[#575959]">
                 {total === -1 ? "N/A" : total.toFixed(2)}
               </p>
             </div>
-            <div className="flex w-1/4 flex-col">
+            <div className="flex min-w-0 flex-col sm:w-1/4">
               <p className="text-sm text-[#575959]">SHIP TO</p>
-              <p className="truncate text-sm font-medium text-[#575959]">
+              <p className="text-sm font-medium text-[#575959] sm:truncate">
                 {shippedLocation.address}
               </p>
             </div>
-            <div className="flex w-1/4 flex-col">
-              <p className="place-self-end truncate text-sm text-[#575959]">
+            <div className="flex min-w-0 flex-col sm:w-1/4">
+              <p className="truncate text-sm text-[#575959] sm:place-self-end">
                 ORDER #:{" "}
-                {vendorOrderId.startsWith("DEFAULT_")
-                  ? id
-                  : vendorOrderId.length > 15
-                    ? `${vendorOrderId.slice(0, 15)}...`
-                    : vendorOrderId}
+                {orderNumber.length > 15
+                  ? `${orderNumber.slice(0, 15)}...`
+                  : orderNumber}
               </p>
               {!directlyOwned && (
-                <span className="text-smfont-semibold mt-5 place-self-end rounded bg-yellow-200 px-2 py-0.5 text-yellow-700">
+                <span className="mt-2 self-start rounded bg-yellow-200 px-2 py-0.5 text-sm font-semibold text-yellow-700 sm:mt-5 sm:place-self-end">
                   Shared
                 </span>
               )}
@@ -104,11 +105,19 @@ export default function OrderCard({
         </CardHeader>
         <Separator />
         <CardContent>
-          <div className="flex">
-            <div className="w-4/5">
+          <div className="flex flex-col gap-y-4 sm:flex-row">
+            <div className="sm:w-4/5">
               <div className="flex flex-col">
                 <div className="flex flex-col pb-6">
-                  {deliveredDate ? (
+                  {pickedUpAt ? (
+                    <>
+                      <p className="">Picked up</p>
+                      <p className="text-[#575959]">
+                        Picked up from {shippedLocation.name} on{" "}
+                        {pickedUpAt.toLocaleDateString()}
+                      </p>
+                    </>
+                  ) : deliveredDate ? (
                     <>
                       <p className="">Ready for pickup</p>
                       <p className="text-[#575959]">
@@ -161,7 +170,7 @@ export default function OrderCard({
                 )}
               </div>
             </div>
-            <div className="my-auto flex w-1/5 flex-col gap-y-3">
+            <div className="flex flex-col gap-y-3 sm:my-auto sm:w-1/5">
               {deliveredDate && (
                 <Button
                   className="bg-[#00698F] text-white"

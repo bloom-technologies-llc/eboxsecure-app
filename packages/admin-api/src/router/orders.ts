@@ -388,7 +388,7 @@ export const ordersRouter = createTRPCRouter({
       await notificationService.send({
         userId: order.customerId,
         type: "ORDER_PICKED_UP",
-        message: `Your package (Order #${input.orderId}) has been picked up.`,
+        message: `Your package (Order #${(order.vendorOrderId.startsWith("DEFAULT_") ? order.id : order.vendorOrderId)}) has been picked up.`,
         orderId: input.orderId,
       });
 
@@ -455,7 +455,7 @@ export const ordersRouter = createTRPCRouter({
         await notificationService.send({
           userId: order.customerId,
           type: "ORDER_OVERDUE",
-          message: `Your package (Order #${input.orderId}) was overdue by ${overdueDays} day(s). An overdue holding fee has been applied.`,
+          message: `Your package (Order #${(order.vendorOrderId.startsWith("DEFAULT_") ? order.id : order.vendorOrderId)}) was overdue by ${overdueDays} day(s). An overdue holding fee has been applied.`,
           orderId: input.orderId,
         });
       }

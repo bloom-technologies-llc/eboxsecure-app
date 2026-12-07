@@ -307,7 +307,11 @@ export default function LocationDetailPage() {
                       variant={order.pickedUpAt ? "secondary" : "outline"}
                       className="shrink-0 whitespace-nowrap"
                     >
-                      {order.pickedUpAt ? "Picked Up" : "Ready for Pickup"}
+                      {order.pickedUpAt
+                        ? "Picked Up"
+                        : order.deliveredDate
+                          ? "Ready for Pickup"
+                          : "In Transit"}
                     </Badge>
                   </div>
                 </CardContent>

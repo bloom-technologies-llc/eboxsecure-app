@@ -223,7 +223,7 @@ export const orderRouter = createTRPCRouter({
       await notificationService.send({
         userId: trustedContactId,
         type: "ORDER_SHARED",
-        message: `An order (#${orderId}) has been shared with you.`,
+        message: `An order (#${(order.vendorOrderId.startsWith("DEFAULT_") ? order.id : order.vendorOrderId)}) has been shared with you.`,
         orderId,
       });
 
@@ -287,7 +287,7 @@ export const orderRouter = createTRPCRouter({
       await notificationService.send({
         userId: trustedContactId,
         type: "ORDER_UNSHARED",
-        message: `Access to order (#${orderId}) has been revoked.`,
+        message: `Access to order (#${(order.vendorOrderId.startsWith("DEFAULT_") ? order.id : order.vendorOrderId)}) has been revoked.`,
         orderId,
       });
 
