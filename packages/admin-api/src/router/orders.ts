@@ -13,6 +13,7 @@ import {
   subscriptionDataSchema,
 } from "@ebox/stripe";
 
+import { verifyPickupToken } from "../lib/pickup-token";
 import { createTRPCRouter, protectedAdminProcedure } from "../trpc";
 
 export const ORDER_STATUSES = [
@@ -305,61 +306,36 @@ export const ordersRouter = createTRPCRouter({
     .input(
       z.object({
         orderId: z.number().positive(),
-        customerId: z.string(),
+        pickupToken: z.string(),
       }),
     )
     .mutation(async ({ ctx, input }) => {
-      const { orderId, customerId } = input;
-
-      // `customerId` is the person collecting the package: the order owner or
-      // a trusted contact the order was shared with.
-      const order = await ctx.db.order.findFirst({
-        where: {
-          id: orderId,
-          OR: [
-            { customerId },
-            {
-              OrderSharedAccess: {
-                some: {
-                  sharedWithId: customerId,
-                },
-              },
-            },
-          ],
-        },
-      });
-
-      if (!order) {
-        console.error(
-          `Order ID ${input.orderId} was not found, possibly because it is not owned or share with customer ID# ${customerId}.`,
-        );
+      // Re-verify the customer's pickup QR token server-side (session active,
+      // same-location employee, owner or trusted contact, not picked up). The
+      // person collecting the package is derived from the verified token,
+      // never from the client.
+      const verified = await verifyPickupToken(
+        ctx.db,
+        ctx.session.userId,
+        input.pickupToken,
+      );
+      if (!verified.authorized) {
         throw new TRPCError({
-          code: "NOT_FOUND",
-          message: "This order was not found.",
+          code: "UNAUTHORIZED",
+          message: verified.message,
         });
       }
 
-      // Location employees may only hand over packages held at their own
-      // location; corporate users may act on any location.
-      const employee = await ctx.db.employeeAccount.findUnique({
-        where: { id: ctx.session.userId },
-        select: { locationId: true },
-      });
-      if (employee && employee.locationId !== order.shippedLocationId) {
+      const { order } = verified;
+      const customerId = verified.picker.id;
+
+      if (order.id !== input.orderId) {
         console.error(
-          `Employee ${ctx.session.userId} (location ${employee.locationId}) attempted to pick up Order ID ${order.id} held at location ${order.shippedLocationId}.`,
+          `Pickup token is for Order ID ${order.id}, but Order ID ${input.orderId} was requested.`,
         );
         throw new TRPCError({
-          code: "FORBIDDEN",
-          message: "This order is held at a different location.",
-        });
-      }
-
-      if (order.pickedUpAt) {
-        console.error(`Order ID ${input.orderId} was already picked up.`);
-        throw new TRPCError({
-          code: "CONFLICT",
-          message: "This order has already been picked up.",
+          code: "BAD_REQUEST",
+          message: "This QR code does not match the order.",
         });
       }
 
