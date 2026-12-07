@@ -1,0 +1,63 @@
+{
+  "sql": "select h.* from \"LocationHours\" h join \"Location\" l on l.id=h.\"locationId\" where l.name=$$Bloom Test Hub Downtown$$ order by 1",
+  "rows": [
+    {
+      "id": "02cf77fd-5598-41e5-9135-e884c3982987",
+      "locationId": 1,
+      "dayOfWeek": 4,
+      "openTime": "09:00",
+      "closeTime": "18:00",
+      "isOpen": true
+    },
+    {
+      "id": "25bb058b-5df1-4ca7-ba5f-d69fba6f1cae",
+      "locationId": 1,
+      "dayOfWeek": 6,
+      "openTime": "09:00",
+      "closeTime": "18:00",
+      "isOpen": true
+    },
+    {
+      "id": "44db261e-a03e-4f67-9035-af0e751ec734",
+      "locationId": 1,
+      "dayOfWeek": 0,
+      "openTime": null,
+      "closeTime": null,
+      "isOpen": false
+    },
+    {
+      "id": "5bc1091d-61a4-471a-a0fe-f19ec279810e",
+      "locationId": 1,
+      "dayOfWeek": 1,
+      "openTime": "09:00",
+      "closeTime": "18:00",
+      "isOpen": true
+    },
+    {
+      "id": "7778cb3d-60a2-479f-99b4-1b8a0ac03410",
+      "locationId": 1,
+      "dayOfWeek": 5,
+      "openTime": "09:00",
+      "closeTime": "18:00",
+      "isOpen": true
+    },
+    {
+      "id": "b23e86c4-ae77-40d0-8d87-327e26b2b232",
+      "locationId": 1,
+      "dayOfWeek": 3,
+      "openTime": "09:00",
+      "closeTime": "18:00",
+      "isOpen": true
+    },
+    {
+      "id": "c6b75934-b26d-4c45-b4cc-4ca3b5948328",
+      "locationId": 1,
+      "dayOfWeek": 2,
+      "openTime": "09:00",
+      "closeTime": "18:00",
+      "isOpen": true
+    }
+  ],
+  "rowCount": 7,
+  "truncated": false
+}

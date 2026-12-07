@@ -1,0 +1,12 @@
+{
+  "sql": "select newc.subscription, newc.\"stripeCustomerId\", u.\"userType\" from \"CustomerAccount\" newc join \"User\" u on u.id=newc.id where newc.\"firstName\"='Nico'",
+  "rows": [
+    {
+      "subscription": "BASIC",
+      "stripeCustomerId": "cus_VlN6VvmiNRmO9d",
+      "userType": "CUSTOMER"
+    }
+  ],
+  "rowCount": 1,
+  "truncated": false
+}

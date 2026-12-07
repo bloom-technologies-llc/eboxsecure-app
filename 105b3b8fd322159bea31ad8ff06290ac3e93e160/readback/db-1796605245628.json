@@ -1,0 +1,13 @@
+{
+  "sql": "select id, \"accountHolderId\", \"trustedContactId\", status from \"TrustedContact\"",
+  "rows": [
+    {
+      "id": "cmxckdg4g0001oviafls0nq5p",
+      "accountHolderId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "trustedContactId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "status": "PENDING"
+    }
+  ],
+  "rowCount": 1,
+  "truncated": false
+}

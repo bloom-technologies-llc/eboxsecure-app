@@ -1,0 +1,6 @@
+{
+  "sql": "select * from \"TrustedContact\"",
+  "rows": [],
+  "rowCount": 0,
+  "truncated": false
+}

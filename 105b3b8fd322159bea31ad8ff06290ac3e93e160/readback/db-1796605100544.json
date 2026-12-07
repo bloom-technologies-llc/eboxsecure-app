@@ -1,0 +1,139 @@
+{
+  "sql": "select id,\"vendorOrderId\",\"deliveredDate\" is not null as delivered,\"pickedUpAt\" is not null as picked from \"Order\" order by id",
+  "rows": [
+    {
+      "id": 1,
+      "vendorOrderId": "BLOOM-1001",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 2,
+      "vendorOrderId": "BLOOM-1002",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 3,
+      "vendorOrderId": "BLOOM-1003",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 4,
+      "vendorOrderId": "BLOOM-1004",
+      "delivered": true,
+      "picked": true
+    },
+    {
+      "id": 5,
+      "vendorOrderId": "BLOOM-1005",
+      "delivered": false,
+      "picked": false
+    },
+    {
+      "id": 6,
+      "vendorOrderId": "BLOOM-1006",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 7,
+      "vendorOrderId": "BLOOM-1007",
+      "delivered": true,
+      "picked": true
+    },
+    {
+      "id": 8,
+      "vendorOrderId": "DEFAULT_user_3N7ahkVm9PmW0xbRKhkJR3qePWF_0",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 9,
+      "vendorOrderId": "DEFAULT_user_3N7ahkVm9PmW0xbRKhkJR3qePWF_1",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 10,
+      "vendorOrderId": "DEFAULT_user_3N7ahkVm9PmW0xbRKhkJR3qePWF_2",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 11,
+      "vendorOrderId": "DEFAULT_user_3N7ahkVm9PmW0xbRKhkJR3qePWF_3",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 12,
+      "vendorOrderId": "DEFAULT_user_3N7ahkVm9PmW0xbRKhkJR3qePWF_4",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 13,
+      "vendorOrderId": "DEFAULT_user_3N7ahkVm9PmW0xbRKhkJR3qePWF_5",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 14,
+      "vendorOrderId": "DEFAULT_user_3N7ahkVm9PmW0xbRKhkJR3qePWF_6",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 15,
+      "vendorOrderId": "DEFAULT_user_3N7ahkVm9PmW0xbRKhkJR3qePWF_7",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 16,
+      "vendorOrderId": "DEFAULT_user_3N7ahkVm9PmW0xbRKhkJR3qePWF_8",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 17,
+      "vendorOrderId": "DEFAULT_user_3N7ahkVm9PmW0xbRKhkJR3qePWF_9",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 18,
+      "vendorOrderId": "DEFAULT_user_3N7ahkVm9PmW0xbRKhkJR3qePWF_10",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 19,
+      "vendorOrderId": "DEFAULT_user_3N7ahkVm9PmW0xbRKhkJR3qePWF_11",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 20,
+      "vendorOrderId": "DEFAULT_user_3N7ahkVm9PmW0xbRKhkJR3qePWF_12",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 21,
+      "vendorOrderId": "DEFAULT_user_3N7ahkVm9PmW0xbRKhkJR3qePWF_13",
+      "delivered": true,
+      "picked": false
+    },
+    {
+      "id": 22,
+      "vendorOrderId": "DEFAULT_user_3N7ahkVm9PmW0xbRKhkJR3qePWF_14",
+      "delivered": true,
+      "picked": false
+    }
+  ],
+  "rowCount": 22,
+  "truncated": false
+}

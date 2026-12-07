@@ -1,0 +1,15 @@
+{
+  "sql": "select id, \"firstName\", \"photoLink\", \"stripeCustomerId\", subscription, \"virtualAddress\" from \"CustomerAccount\" where \"firstName\"='Regina'",
+  "rows": [
+    {
+      "id": "user_3N7lhlxcvWc0iKfOeVO0MofMEId",
+      "firstName": "Regina",
+      "photoLink": null,
+      "stripeCustomerId": "cus_VlNHGrsdZF4WKA",
+      "subscription": "BASIC",
+      "virtualAddress": null
+    }
+  ],
+  "rowCount": 1,
+  "truncated": false
+}

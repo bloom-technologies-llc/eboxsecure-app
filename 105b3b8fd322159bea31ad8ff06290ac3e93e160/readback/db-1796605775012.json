@@ -1,0 +1,15 @@
+{
+  "sql": "select id, \"vendorOrderId\", total, \"customerId\", \"shippedLocationId\", \"deliveredDate\" from \"Order\" where id=8",
+  "rows": [
+    {
+      "id": 8,
+      "vendorOrderId": "DEFAULT_user_3N7ahkVm9PmW0xbRKhkJR3qePWF_67a776e6-71a2-44c4-948e-5cb21f0618c0",
+      "total": -1,
+      "customerId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "shippedLocationId": 1,
+      "deliveredDate": "2026-12-07T06:09:32.032Z"
+    }
+  ],
+  "rowCount": 1,
+  "truncated": false
+}

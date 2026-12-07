@@ -1,0 +1,10 @@
+{
+  "sql": "select subscription from \"CustomerAccount\" where \"virtualAddress\"='EBX-CUSTOMERA'",
+  "rows": [
+    {
+      "subscription": "PREMIUM"
+    }
+  ],
+  "rowCount": 1,
+  "truncated": false
+}

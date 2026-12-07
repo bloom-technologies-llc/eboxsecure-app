@@ -1,0 +1,35 @@
+{
+  "sql": "select id,\"vendorOrderId\",\"processedAt\",\"deliveredDate\",\"pickedUpAt\" from \"Order\" where id in (1,2,3,5)",
+  "rows": [
+    {
+      "id": 1,
+      "vendorOrderId": "BLOOM-1001",
+      "processedAt": "2026-12-06T00:57:38.335Z",
+      "deliveredDate": "2026-12-06T00:57:38.335Z",
+      "pickedUpAt": null
+    },
+    {
+      "id": 2,
+      "vendorOrderId": "BLOOM-1002",
+      "processedAt": "2026-12-05T00:57:38.354Z",
+      "deliveredDate": "2026-12-05T00:57:38.354Z",
+      "pickedUpAt": null
+    },
+    {
+      "id": 3,
+      "vendorOrderId": "BLOOM-1003",
+      "processedAt": "2026-11-28T00:57:38.376Z",
+      "deliveredDate": "2026-11-28T00:57:38.376Z",
+      "pickedUpAt": null
+    },
+    {
+      "id": 5,
+      "vendorOrderId": "BLOOM-1005",
+      "processedAt": null,
+      "deliveredDate": null,
+      "pickedUpAt": null
+    }
+  ],
+  "rowCount": 4,
+  "truncated": false
+}

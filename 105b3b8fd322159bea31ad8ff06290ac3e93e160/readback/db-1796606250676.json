@@ -1,0 +1,11 @@
+{
+  "sql": "select \"photoLink\", \"virtualAddress\" from \"CustomerAccount\" where \"firstName\"='Regina'",
+  "rows": [
+    {
+      "photoLink": null,
+      "virtualAddress": null
+    }
+  ],
+  "rowCount": 1,
+  "truncated": false
+}

@@ -1,0 +1,15 @@
+{
+  "sql": "select o.id, o.\"vendorOrderId\", o.\"pickedUpAt\", o.\"pickedUpById\", n.type, n.message from \"Order\" o left join \"Notification\" n on n.\"orderId\"=o.id and n.type='ORDER_PICKED_UP' where o.id=2",
+  "rows": [
+    {
+      "id": 2,
+      "vendorOrderId": "BLOOM-1002",
+      "pickedUpAt": "2026-12-07T06:09:15.444Z",
+      "pickedUpById": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "type": "ORDER_PICKED_UP",
+      "message": "Your package (Order #BLOOM-1002) has been picked up."
+    }
+  ],
+  "rowCount": 1,
+  "truncated": false
+}

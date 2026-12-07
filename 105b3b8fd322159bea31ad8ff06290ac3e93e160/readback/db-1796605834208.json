@@ -1,0 +1,13 @@
+{
+  "sql": "select c.\"authorId\", c.text, e.\"employeeRole\", e.\"locationId\" from \"Comment\" c left join \"EmployeeAccount\" e on e.id=c.\"authorId\"",
+  "rows": [
+    {
+      "authorId": "user_3N7aiy1E2Hn7flPa8nyNwHMyiEg",
+      "text": "Verifier comment from associate",
+      "employeeRole": "ASSOCIATE",
+      "locationId": 1
+    }
+  ],
+  "rowCount": 1,
+  "truncated": false
+}

@@ -1,0 +1,31 @@
+{
+  "sql": "select \"userId\", type, message, \"createdAt\" from \"Notification\" order by \"createdAt\"",
+  "rows": [
+    {
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "type": "TRUSTED_CONTACT_INVITATION_RECEIVED",
+      "message": "Avery Bloomtest has invited you to be their trusted contact.",
+      "createdAt": "2026-12-07T06:00:41.223Z"
+    },
+    {
+      "userId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "type": "TRUSTED_CONTACT_ACCEPTED",
+      "message": "Your trusted contact invitation has been accepted.",
+      "createdAt": "2026-12-07T06:00:55.832Z"
+    },
+    {
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "type": "ORDER_SHARED",
+      "message": "An order (#BLOOM-1001) has been shared with you.",
+      "createdAt": "2026-12-07T06:01:16.769Z"
+    },
+    {
+      "userId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "type": "ORDER_UNSHARED",
+      "message": "Access to order (#BLOOM-1001) has been revoked.",
+      "createdAt": "2026-12-07T06:01:19.837Z"
+    }
+  ],
+  "rowCount": 4,
+  "truncated": false
+}

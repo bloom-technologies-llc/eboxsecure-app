@@ -1,0 +1,10 @@
+{
+  "sql": "select status from \"TrustedContact\"",
+  "rows": [
+    {
+      "status": "ACTIVE"
+    }
+  ],
+  "rowCount": 1,
+  "truncated": false
+}

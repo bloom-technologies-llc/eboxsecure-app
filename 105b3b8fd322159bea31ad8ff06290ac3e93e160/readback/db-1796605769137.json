@@ -1,0 +1,15 @@
+{
+  "sql": "select * from \"PendingTrustedContactInvitation\"",
+  "rows": [
+    {
+      "id": "cmxcknf350005ovk03nk326t7",
+      "email": "bloom-invitee1@example.com",
+      "accountHolderId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "createdAt": "2026-12-07T06:08:26.273Z",
+      "updatedAt": "2026-12-07T06:08:26.273Z",
+      "processed": false
+    }
+  ],
+  "rowCount": 1,
+  "truncated": false
+}

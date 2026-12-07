@@ -1,0 +1,22 @@
+{
+  "sql": "select n.message,n.\"orderId\",n.read from \"Notification\" n order by n.\"createdAt\"",
+  "rows": [
+    {
+      "message": "Your invoice payment has been received. Thank you!",
+      "orderId": null,
+      "read": false
+    },
+    {
+      "message": "Your invoice payment has been received. Thank you!",
+      "orderId": null,
+      "read": false
+    },
+    {
+      "message": "Your package BLOOM-1001 has arrived at Bloom Test Hub Downtown",
+      "orderId": 1,
+      "read": false
+    }
+  ],
+  "rowCount": 3,
+  "truncated": false
+}

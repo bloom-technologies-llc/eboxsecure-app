@@ -1,0 +1,22 @@
+{
+  "sql": "select o.id,o.\"vendorOrderId\",o.\"customerId\" from \"Order\" o where o.\"vendorOrderId\" in ($$BLOOM-1006$$,$$BLOOM-1007$$,$$BLOOM-1002$$)",
+  "rows": [
+    {
+      "id": 2,
+      "vendorOrderId": "BLOOM-1002",
+      "customerId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF"
+    },
+    {
+      "id": 6,
+      "vendorOrderId": "BLOOM-1006",
+      "customerId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un"
+    },
+    {
+      "id": 7,
+      "vendorOrderId": "BLOOM-1007",
+      "customerId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un"
+    }
+  ],
+  "rowCount": 3,
+  "truncated": false
+}

@@ -1,0 +1,28 @@
+{
+  "sql": "select id, \"firstName\", \"stripeCustomerId\", subscription, \"virtualAddress\" from \"CustomerAccount\"",
+  "rows": [
+    {
+      "id": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "firstName": "Avery",
+      "stripeCustomerId": "cus_VlLo58FbKSvmkA",
+      "subscription": "BASIC_PLUS",
+      "virtualAddress": "EBX-CUSTOMERA"
+    },
+    {
+      "id": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "firstName": "Blake",
+      "stripeCustomerId": "cus_VlLoJ4QDZyVy8D",
+      "subscription": "BASIC",
+      "virtualAddress": "EBX-CUSTOMERB"
+    },
+    {
+      "id": "user_3N7aivsgEQrQkSPc7BeOcRvFJFc",
+      "firstName": "Nico",
+      "stripeCustomerId": null,
+      "subscription": "BASIC",
+      "virtualAddress": null
+    }
+  ],
+  "rowCount": 3,
+  "truncated": false
+}

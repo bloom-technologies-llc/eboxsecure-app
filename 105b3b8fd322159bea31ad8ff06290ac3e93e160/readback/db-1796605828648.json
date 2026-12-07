@@ -1,0 +1,11 @@
+{
+  "sql": "select c.* from \"CustomerComment\" c",
+  "rows": [
+    {
+      "id": "cmxckptzu0007ovho3i2x246h",
+      "customerAccountId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF"
+    }
+  ],
+  "rowCount": 1,
+  "truncated": false
+}
