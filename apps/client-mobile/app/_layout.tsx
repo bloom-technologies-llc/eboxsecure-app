@@ -2,6 +2,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Toast from "react-native-toast-message";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 import { TRPCReactProvider } from "@/trpc/react";
 import { ClerkLoaded, ClerkProvider } from "@clerk/clerk-expo";
 import { tokenCache } from "@clerk/clerk-expo/token-cache";
@@ -53,6 +54,8 @@ export default function RootLayout() {
                 </BottomSheetModalProvider>
               </GestureHandlerRootView>
               <Toast />
+              {/* The app is light-only, so status bar icons must be dark. */}
+              <StatusBar style="dark" />
               {/* </ThemeProvider> */}
             </ClerkLoaded>
           </TRPCReactProvider>

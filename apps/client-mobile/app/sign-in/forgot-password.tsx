@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import {
   Keyboard,
-  SafeAreaView,
   Text,
   TextInput,
   TouchableOpacity,
@@ -11,6 +10,7 @@ import {
   View,
 } from "react-native";
 import { OtpInput } from "react-native-otp-entry";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Redirect, useRouter } from "expo-router";
 import BackBreadcrumb from "@/components/ui/BackBreadcrumb";
 import { showToast } from "@/utils/toast";

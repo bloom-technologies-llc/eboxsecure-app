@@ -4,11 +4,11 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Switch as RNSwitch,
   TextInput as RNTextInput,
-  SafeAreaView,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Image } from "expo-image";
 import { Link, Redirect, useRouter } from "expo-router";
 import * as SecureStore from "expo-secure-store";

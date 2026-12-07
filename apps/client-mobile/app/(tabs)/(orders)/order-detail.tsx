@@ -4,12 +4,14 @@ import {
   Alert,
   FlatList,
   Modal,
+  Platform,
   ScrollView,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Image } from "expo-image";
 import { useLocalSearchParams } from "expo-router";
 import { api } from "@/trpc/react";
@@ -18,6 +20,11 @@ import { Ionicons } from "@expo/vector-icons";
 import QRCode from "react-qr-code";
 
 import type { RouterOutput } from "@ebox/client-api";
+
+// pageSheet modals are iOS-only; on Android the modal is full screen and
+// draws under the status and navigation bars.
+const MODAL_SAFE_EDGES =
+  Platform.OS === "android" ? (["top", "bottom"] as const) : ([] as const);
 
 type TrustedContactView =
   RouterOutput["trustedContacts"]["getGrantedContacts"][number];
@@ -401,7 +408,7 @@ function ShareModal({
       presentationStyle="pageSheet"
       onRequestClose={onClose}
     >
-      <View className="flex-1 bg-white">
+      <SafeAreaView edges={MODAL_SAFE_EDGES} className="flex-1 bg-white">
         {/* Header */}
         <View className="flex-row items-center justify-between border-b border-gray-200 p-4">
           <Text className="text-lg font-semibold">Share Order</Text>
@@ -493,7 +500,7 @@ function ShareModal({
             </TouchableOpacity>
           </View>
         </View>
-      </View>
+      </SafeAreaView>
     </Modal>
   );
 }
