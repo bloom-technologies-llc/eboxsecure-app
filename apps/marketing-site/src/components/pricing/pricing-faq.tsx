@@ -19,7 +19,7 @@ const faqs = [
   {
     question: "Do you offer annual billing?",
     answer:
-      "Yes, we offer annual billing with a discount equivalent to 2 months free compared to monthly billing.",
+      "Yes, we offer annual billing that saves about 15% compared to monthly billing.",
   },
   {
     question: "What payment methods do you accept?",
