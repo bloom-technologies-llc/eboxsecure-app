@@ -13,6 +13,7 @@ import {
 import { Image } from "expo-image";
 import { useLocalSearchParams } from "expo-router";
 import { api } from "@/trpc/react";
+import { displayOrderNumber } from "@/utils/order-number";
 import { Ionicons } from "@expo/vector-icons";
 import QRCode from "react-qr-code";
 
@@ -20,16 +21,6 @@ import type { RouterOutput } from "@ebox/client-api";
 
 type TrustedContactView =
   RouterOutput["trustedContacts"]["getGrantedContacts"][number];
-
-// Scanned-in orders have no store order number; their vendorOrderId is an
-// internal placeholder ("DEFAULT_<customerId>..."), so show our order id,
-// matching the web OrderCard.
-function displayOrderNumber(id: number, vendorOrderId: string) {
-  if (vendorOrderId.startsWith("DEFAULT_")) return String(id);
-  return vendorOrderId.length > 15
-    ? `${vendorOrderId.slice(0, 15)}...`
-    : vendorOrderId;
-}
 
 export default function Page() {
   const { id } = useLocalSearchParams();
