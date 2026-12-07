@@ -1,0 +1,95 @@
+{
+  "sql": "select id, \"customerId\", \"trackingNumber\", total, \"sourceChannel\", \"deliveredDate\", \"processedAt\", \"pickedUpAt\", \"shippedLocationId\" from \"Order\" order by id",
+  "rows": [
+    {
+      "id": 1,
+      "customerId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "trackingNumber": "1Z999BLOOM0001",
+      "total": 42.5,
+      "sourceChannel": "SCAN",
+      "deliveredDate": "2026-12-06T01:23:06.773Z",
+      "processedAt": "2026-12-06T01:23:06.773Z",
+      "pickedUpAt": null,
+      "shippedLocationId": 1
+    },
+    {
+      "id": 2,
+      "customerId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "trackingNumber": "1Z999BLOOM0002",
+      "total": 18.99,
+      "sourceChannel": "SCAN",
+      "deliveredDate": "2026-12-05T01:23:06.796Z",
+      "processedAt": "2026-12-05T01:23:06.796Z",
+      "pickedUpAt": null,
+      "shippedLocationId": 1
+    },
+    {
+      "id": 3,
+      "customerId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "trackingNumber": "1Z999BLOOM0003",
+      "total": 120,
+      "sourceChannel": "SCAN",
+      "deliveredDate": "2026-11-28T01:23:06.819Z",
+      "processedAt": "2026-11-28T01:23:06.819Z",
+      "pickedUpAt": null,
+      "shippedLocationId": 1
+    },
+    {
+      "id": 4,
+      "customerId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "trackingNumber": "1Z999BLOOM0004",
+      "total": 65.25,
+      "sourceChannel": "SCAN",
+      "deliveredDate": "2026-12-06T01:23:06.836Z",
+      "processedAt": "2026-12-06T01:23:06.836Z",
+      "pickedUpAt": "2026-12-06T13:23:06.836Z",
+      "shippedLocationId": 1
+    },
+    {
+      "id": 5,
+      "customerId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "trackingNumber": "1Z999BLOOM0005",
+      "total": 9.99,
+      "sourceChannel": "SCAN",
+      "deliveredDate": null,
+      "processedAt": null,
+      "pickedUpAt": null,
+      "shippedLocationId": 1
+    },
+    {
+      "id": 6,
+      "customerId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "trackingNumber": "1Z999BLOOM0006",
+      "total": 33,
+      "sourceChannel": "SCAN",
+      "deliveredDate": "2026-12-07T01:23:06.871Z",
+      "processedAt": "2026-12-07T01:23:06.871Z",
+      "pickedUpAt": null,
+      "shippedLocationId": 2
+    },
+    {
+      "id": 7,
+      "customerId": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "trackingNumber": "1Z999BLOOM0007",
+      "total": 12.5,
+      "sourceChannel": "SCAN",
+      "deliveredDate": "2026-12-06T01:23:06.889Z",
+      "processedAt": "2026-12-06T01:23:06.889Z",
+      "pickedUpAt": "2026-12-06T13:23:06.889Z",
+      "shippedLocationId": 2
+    },
+    {
+      "id": 8,
+      "customerId": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "trackingNumber": "VERIFIER-SCAN-0001",
+      "total": -1,
+      "sourceChannel": "SCAN",
+      "deliveredDate": "2026-12-07T06:26:12.168Z",
+      "processedAt": "2026-12-07T06:26:12.168Z",
+      "pickedUpAt": null,
+      "shippedLocationId": 1
+    }
+  ],
+  "rowCount": 8,
+  "truncated": false
+}

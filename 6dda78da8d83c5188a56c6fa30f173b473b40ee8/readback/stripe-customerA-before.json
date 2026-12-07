@@ -1,0 +1,32 @@
+[
+  {
+    "subscription": "sub_1UjqdqPFcJwvZfVCYbRRruSr",
+    "status": "active",
+    "items": [
+      {
+        "item": "si_VlNOFSdi9tsXuu",
+        "lookup_key": "basic_plus",
+        "price": "price_1RkSnuPFcJwvZfVCJ3qI6lgM",
+        "usage_type": "licensed",
+        "interval": "month",
+        "quantity": 1
+      },
+      {
+        "item": "si_VlNODT57xP2dfx",
+        "lookup_key": "basic_plus_allowance",
+        "price": "price_1RkSqjPFcJwvZfVCPIEbyeb2",
+        "usage_type": "metered",
+        "interval": "month",
+        "quantity": null
+      },
+      {
+        "item": "si_VlNOaulKcxGeN1",
+        "lookup_key": "basic_plus_overdue_holding",
+        "price": "price_1RpZVhPFcJwvZfVCVrXPXmzy",
+        "usage_type": "metered",
+        "interval": "month",
+        "quantity": null
+      }
+    ]
+  }
+]

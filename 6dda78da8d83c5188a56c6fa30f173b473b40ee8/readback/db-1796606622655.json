@@ -1,0 +1,43 @@
+{
+  "sql": "select * from \"CustomerAccount\"",
+  "rows": [
+    {
+      "id": "user_3N7ahkVm9PmW0xbRKhkJR3qePWF",
+      "firstName": "Avery",
+      "lastName": "Bloomtest",
+      "email": "bloom-customera+clerk_test@example.com",
+      "virtualAddress": "EBX-CUSTOMERA",
+      "phoneNumber": "+13175550101",
+      "shippingAddress": "742 Evergreen Terrace, Indianapolis, IN 46204",
+      "photoLink": "https://09tirst2mc.ufs.sh/f/1PQ4LVe6SskYAvj5xLFJiftc10sxLqolCz4gIehvBZUDpFKn",
+      "stripeCustomerId": "cus_VlNOlwsgEC7sNT",
+      "subscription": "BASIC_PLUS"
+    },
+    {
+      "id": "user_3N7aiPJzQqIz6NUaFXhdNRjW8un",
+      "firstName": "Blake",
+      "lastName": "Bloomtest",
+      "email": "bloom-customerb+clerk_test@example.com",
+      "virtualAddress": "EBX-CUSTOMERB",
+      "phoneNumber": "+13175550102",
+      "shippingAddress": "742 Evergreen Terrace, Indianapolis, IN 46204",
+      "photoLink": "https://09tirst2mc.ufs.sh/f/1PQ4LVe6SskYAvj5xLFJiftc10sxLqolCz4gIehvBZUDpFKn",
+      "stripeCustomerId": "cus_VlNORPWPL6Yw21",
+      "subscription": "BASIC"
+    },
+    {
+      "id": "user_3N7aivsgEQrQkSPc7BeOcRvFJFc",
+      "firstName": "Nico",
+      "lastName": "Bloomtest",
+      "email": "bloom-newcomer+clerk_test@example.com",
+      "virtualAddress": null,
+      "phoneNumber": "+13175550103",
+      "shippingAddress": null,
+      "photoLink": null,
+      "stripeCustomerId": null,
+      "subscription": "BASIC"
+    }
+  ],
+  "rowCount": 3,
+  "truncated": false
+}
