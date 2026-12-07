@@ -32,6 +32,7 @@ export default function AddTrustedContactModal({
       utils.trustedContacts.getSentPendingInvitations.invalidate();
       setEmail("");
       setShowConfirmation(false);
+      setIsSubmitting(false);
       onClose();
       Alert.alert("Success", `Invitation sent to ${email}`);
     },
