@@ -117,10 +117,13 @@ async function priceIds(plan: string) {
 }
 
 async function ensureSubscription(userId: string, email: string, plan: string) {
-  const search = await stripe('GET', `/customers/search?query=${encodeURIComponent(`metadata['userId']:'${userId}'`)}`)
+  // One Stripe test customer per actor per worktree, so concurrent worktrees
+  // never change each other's subscriptions or cards.
+  const slug = env.BLOOM_SLUG ?? 'shared'
+  const search = await stripe('GET', `/customers/search?query=${encodeURIComponent(`metadata['userId']:'${userId}' AND metadata['bloomSlug']:'${slug}'`)}`)
   let customer = search.data[0]
   if (!customer) {
-    customer = await stripe('POST', '/customers', { email, 'metadata[userId]': userId, 'metadata[bloom]': 'true' })
+    customer = await stripe('POST', '/customers', { email, 'metadata[userId]': userId, 'metadata[bloom]': 'true', 'metadata[bloomSlug]': slug })
     const pm = await stripe('POST', '/payment_methods/pm_card_visa/attach', { customer: customer.id })
     await stripe('POST', `/customers/${customer.id}`, { 'invoice_settings[default_payment_method]': pm.id })
   }

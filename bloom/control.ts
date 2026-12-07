@@ -513,7 +513,7 @@ async function upInner(flags: Record<string, any>, secrets: Record<string, strin
     log('seeding')
     const seed = runLogged([path.join(BLOOM, 'node_modules/.bin/tsx'), ...(cfg.db.seed as string[])], {
       cwd: BLOOM,
-      env: { ...minimalEnv(), ...secrets, BLOOM_STATE_DIR: STATE, DATABASE_URL_DIRECT: urls.direct, UPSTASH_REDIS_REST_URL: `http://127.0.0.1:${kvPort}`, UPSTASH_REDIS_REST_TOKEN: kvToken },
+      env: { ...minimalEnv(), ...secrets, BLOOM_STATE_DIR: STATE, BLOOM_SLUG: id, DATABASE_URL_DIRECT: urls.direct, UPSTASH_REDIS_REST_URL: `http://127.0.0.1:${kvPort}`, UPSTASH_REDIS_REST_TOKEN: kvToken },
       logFile: path.join(STATE, 'seed.log')
     })
     if (seed.status !== 0) throw envFail('SEED_FAILED', 'Seed failed', seed.tail)
