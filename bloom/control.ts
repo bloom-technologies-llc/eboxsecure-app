@@ -764,7 +764,12 @@ async function cmdMobileBuild(flags: Record<string, any>) {
   const result = await runLoggedAsync(['npx', ...args], { cwd: path.join(ROOT, surface.cwd), env: mobileEnv(instance, secrets, surface, platform), logFile: path.join(STATE, `mobile-build-${name}-${platform}.log`) })
   // expo prebuild rewrites the app's ios/android scripts; keep the tree clean.
   fs.writeFileSync(pkgFile, pkgBefore)
-  if (result.status !== 0) throw productFail('MOBILE_BUILD_FAILED', `${name} did not build for ${platform}`, result.tail)
+  const log = fs.readFileSync(path.join(STATE, `mobile-build-${name}-${platform}.log`), 'utf8')
+  // Expo installs the app, then asks System Events to bring Simulator.app
+  // forward; from a background shell that AppleEvent can time out. The app is
+  // installed by then, so that is not a build failure.
+  const installedThenTimedOut = /Installing on /.test(log) && /AppleEvent timed out/.test(log)
+  if (result.status !== 0 && !installedThenTimedOut) throw productFail('MOBILE_BUILD_FAILED', `${name} did not build for ${platform}`, result.tail)
   emit({ ok: true, command: 'mobile-build', app: name, platform, bundleId: surface.bundleId })
 }
 
