@@ -1,0 +1,17 @@
+[
+  {
+    "call": "subscription.isSubscribed",
+    "status": 200,
+    "body": "{\"result\":{\"data\":{\"json\":true}}}"
+  },
+  {
+    "call": "subscription.getCurrentPlan",
+    "status": 200,
+    "body": "{\"result\":{\"data\":{\"json\":{\"plan\":{\"subscriptionType\":\"PREMIUM\",\"isYearly\":false},\"subscriptionData\":{\"subscriptionId\":\"sub_1Ujp6oPFcJwvZfVCyy3CZ9dL\",\"status\":\"past_due\",\"priceIds\":[\"price_1RkSo7PFcJwvZfVCzrflTcSJ\",\"price_1RkSrwPFcJwvZfVCz837qqqZ\",\"price_1RpZWJPFcJwvZfVCr1T0BpaF\"],\"currentPeriodEnd\":1799279086,\"currentPeriodStart\":1796600686,\"cancelAtPeriodEnd\":false},\"price\":49.99,\"billingPeriod\":\"month\",\"scheduledPlan\":null}}}}"
+  },
+  {
+    "call": "subscription.subscribe {lookupKey: basic}",
+    "status": 400,
+    "body": "{\"error\":{\"json\":{\"message\":\"You already have a subscription on this account, so a new one can't be started. Update your payment method or contact support to restore it.\",\"code\":-32600,\"data\":{\"code\":\"BAD_REQUEST\",\"httpStatus\":400,\"path\":\"subscription.subscribe\",\"zodError\":null}}}}"
+  }
+]

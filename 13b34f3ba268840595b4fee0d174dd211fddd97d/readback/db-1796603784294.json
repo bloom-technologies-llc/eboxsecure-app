@@ -1,0 +1,22 @@
+{
+  "sql": "select email, \"stripeCustomerId\", subscription from \"CustomerAccount\"",
+  "rows": [
+    {
+      "email": "bloom-customera+clerk_test@example.com",
+      "stripeCustomerId": "cus_VlLo58FbKSvmkA",
+      "subscription": "BASIC_PLUS"
+    },
+    {
+      "email": "bloom-customerb+clerk_test@example.com",
+      "stripeCustomerId": "cus_VlLoJ4QDZyVy8D",
+      "subscription": "BASIC"
+    },
+    {
+      "email": "bloom-newcomer+clerk_test@example.com",
+      "stripeCustomerId": null,
+      "subscription": "BASIC"
+    }
+  ],
+  "rowCount": 3,
+  "truncated": false
+}

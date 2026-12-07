@@ -1,0 +1,19 @@
+{
+  "sql": "select email, subscription from \"CustomerAccount\" order by email",
+  "rows": [
+    {
+      "email": "bloom-customera+clerk_test@example.com",
+      "subscription": "PREMIUM"
+    },
+    {
+      "email": "bloom-customerb+clerk_test@example.com",
+      "subscription": "PREMIUM"
+    },
+    {
+      "email": "bloom-newcomer+clerk_test@example.com",
+      "subscription": "BASIC"
+    }
+  ],
+  "rowCount": 3,
+  "truncated": false
+}

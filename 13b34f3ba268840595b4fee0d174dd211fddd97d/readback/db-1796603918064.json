@@ -1,0 +1,11 @@
+{
+  "sql": "select email, subscription from \"CustomerAccount\" where email like 'bloom-customera%'",
+  "rows": [
+    {
+      "email": "bloom-customera+clerk_test@example.com",
+      "subscription": "PREMIUM"
+    }
+  ],
+  "rowCount": 1,
+  "truncated": false
+}

@@ -1,0 +1,11 @@
+{
+  "sql": "select type, message from \"Notification\" order by \"createdAt\" desc limit 3",
+  "rows": [
+    {
+      "type": "SUBSCRIPTION_DOWNGRADED",
+      "message": "Your subscription downgrade to Basic has been scheduled for your next billing cycle."
+    }
+  ],
+  "rowCount": 1,
+  "truncated": false
+}
