@@ -105,7 +105,9 @@ export default function LocationNoteCard({
               day: "numeric",
               year: "numeric",
             })}
-            {locationNote.note.createdAt !== locationNote.note.updatedAt && (
+            {new Date(locationNote.note.updatedAt).getTime() -
+              new Date(locationNote.note.createdAt).getTime() >
+              1000 && (
               <span className="ml-1 text-xs">(edited)</span>
             )}
           </p>
