@@ -23,6 +23,7 @@ import { Input } from "@ebox/ui/input";
 import { ToastAction } from "@ebox/ui/toast";
 
 import { api } from "~/trpc/react";
+import AuthorName from "../author-name";
 import FileBadge from "../file-badge";
 
 type CustomerComment =
@@ -153,7 +154,9 @@ function CustomerCommentCard({
       <div className="flex flex-col gap-x-2">
         <div className="flex items-center">
           <div className="flex w-full gap-x-2">
-            <p className="text-sm font-medium">Admin User</p>
+            <p className="text-sm font-medium">
+              <AuthorName userId={commentItem.comment.authorId} />
+            </p>
             <p className="text-gray text-sm">
               {getCommentTime(commentItem.comment.createdAt)}
             </p>
