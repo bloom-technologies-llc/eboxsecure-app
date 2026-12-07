@@ -843,11 +843,20 @@ const createStripeSession = async (lookupKey: string) => {
     const parsedSubscriptionData =
       subscriptionDataSchema.safeParse(subscriptionDataKv);
     const subscriptionData = parsedSubscriptionData.data;
-    if (subscriptionData?.status === "active") {
+    // Only allow a new checkout when there is no live subscription. past_due,
+    // unpaid and incomplete subscriptions still exist in Stripe, so a second
+    // checkout would double-bill the customer.
+    if (
+      subscriptionData &&
+      !["canceled", "incomplete_expired", "none"].includes(
+        subscriptionData.status,
+      )
+    ) {
       console.error("Customer is already subscribed");
       throw new TRPCError({
         code: "BAD_REQUEST",
-        message: "Customer is already subscribed",
+        message:
+          "You already have a subscription on this account, so a new one can't be started. Update your payment method or contact support to restore it.",
       });
     }
   }
