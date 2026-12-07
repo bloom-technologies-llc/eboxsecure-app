@@ -231,7 +231,7 @@ export default function LocationDetailPage() {
                 className="flex-1"
               >
                 <Heart size={16} weight="regular" />
-                Add to Favorites
+                <Text className="text-black">Add to Favorites</Text>
               </Button>
             ) : (
               <>
@@ -310,7 +310,7 @@ export default function LocationDetailPage() {
                           Order #
                           {order.vendorOrderId.startsWith("DEFAULT_")
                             ? order.id
-                            : order.vendorOrderId}
+                            : order.vendorOrderId.replace(/^#/, "")}
                         </Text>
                         <View className="mt-2 flex-row items-center gap-4">
                           <View className="flex-row items-center">
@@ -335,7 +335,11 @@ export default function LocationDetailPage() {
                       <Badge
                         variant={order.pickedUpAt ? "secondary" : "outline"}
                       >
-                        {order.pickedUpAt ? "Picked Up" : "Ready for Pickup"}
+                        {order.pickedUpAt
+                          ? "Picked Up"
+                          : order.deliveredDate
+                            ? "Ready for Pickup"
+                            : "In transit"}
                       </Badge>
                     </View>
                   </CardContent>
