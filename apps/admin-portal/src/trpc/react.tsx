@@ -1,7 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useEffect, useRef, useState } from "react";
+import { useAuth } from "@clerk/nextjs";
+import {
+  QueryClient,
+  QueryClientProvider,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { loggerLink, unstable_httpBatchStreamLink } from "@trpc/client";
 import { createTRPCReact } from "@trpc/react-query";
 import SuperJSON from "superjson";
@@ -64,6 +69,32 @@ export function TRPCReactProvider(props: { children: React.ReactNode }) {
       </api.Provider>
     </QueryClientProvider>
   );
+}
+
+/**
+ * The browser QueryClient is a singleton that outlives Clerk sign-out/sign-in,
+ * so cached per-user data (user type, scope badge, sidebar menu) would leak
+ * into the next account in the same tab. Reset the cache whenever the signed-in
+ * user changes. Must render inside both ClerkProvider and TRPCReactProvider.
+ */
+export function ResetQueriesOnUserChange() {
+  const { isLoaded, userId } = useAuth();
+  const queryClient = useQueryClient();
+  const previousUserId = useRef<string | null | undefined>(undefined);
+
+  useEffect(() => {
+    if (!isLoaded) return;
+    const current = userId ?? null;
+    if (
+      previousUserId.current !== undefined &&
+      previousUserId.current !== current
+    ) {
+      void queryClient.resetQueries();
+    }
+    previousUserId.current = current;
+  }, [isLoaded, userId, queryClient]);
+
+  return null;
 }
 
 const getBaseUrl = () => {

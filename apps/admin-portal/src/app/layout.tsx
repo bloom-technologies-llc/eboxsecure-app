@@ -12,7 +12,7 @@ import { ThemeProvider } from "next-themes";
 
 import { cn } from "@ebox/ui";
 
-import { TRPCReactProvider } from "~/trpc/react";
+import { ResetQueriesOnUserChange, TRPCReactProvider } from "~/trpc/react";
 
 import "~/app/globals.css";
 
@@ -42,6 +42,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
             <div className="[--header-height:calc(theme(spacing.14))]">
               <SidebarProvider className="flex flex-col">
                 <Toaster />
+                <ResetQueriesOnUserChange />
                 <TooltipProvider delayDuration={100}>
                   <div className="flex flex-1">{props.children}</div>
                 </TooltipProvider>
