@@ -6,11 +6,19 @@ It can drive the **customer site** (`web`, which also serves the mobile API), th
 
 ## A change, start to finish
 
-1. **`/bloom-feature <what you want>`** builds it in small commits, then runs `/bloom-verify` itself and does not hand back until `bloom/evidence/<sha>/report.md` exists.
-2. **Findings go through triage.** Every finding is judged by the `bloom-triage` agent before anyone fixes it. It is deliberately biased toward "not worth it" so the verify-fix loop ends.
-3. **Independent pass**, the default for every change except the exempt ones below: the `bloom-verifier` agent in a **fresh thread** reviews the diff, drives the app and writes `independent.md`. Brief it with the branch and base only.
-4. **`/bloom-pr`** checks the evidence is complete for HEAD, runs `./bloom/control publish`, opens the PR into `qa` with the report's PASS, FAIL and "Not checked" in the body, and posts a comment with the screenshots embedded and the videos linked.
-5. **Review.** Read the PR comment (report, screenshots, videos), the readbacks, the "Not checked" list, **then** the diff.
+`/bloom-feature <what you want>` runs the whole loop and ends in a PR. You do not have to say "fix these" or re-run anything.
+
+1. **Build.** Small checked commits. Then it runs `/bloom-verify` itself and writes `bloom/evidence/<sha>/report.md` for HEAD (the Stop hook requires it).
+2. **Independent verifier, new each round.** Unless the change is exempt (below), it spawns a **new** `bloom-verifier` agent every round, never a previous one. The brief is only the repo, branch, base and HEAD sha, never the builder's account of what changed or whether it works. The verifier reviews the diff, drives the app from an empty database and writes `independent.md`. Every FAIL and code-review finding has a severity: High (wrong data, security or auth, other users' data, data loss, crash on a main path), Medium (wrong behavior on an edge path), Low (minor, cosmetic, hardening).
+3. **Triage.** Every finding from both reports is listed.
+   - **Must fix, no discretion:** any Behavior FAIL, any code-review finding marked *reproduced*, anything High, and anything touching auth, other users' data, migrations or schema, data loss, or non-idempotent writes on retry.
+   - **Everything else** goes to the `bloom-triage` agent, which is deliberately biased toward "not worth it". FIX verdicts are fixed; the rest are deferred, one line each with the reason, in `bloom/evidence/<sha>/deferred.md`, carried forward to the final HEAD.
+4. **Fix and go again.** Must-fix findings are fixed in new commits, `/bloom-verify` runs again for the new HEAD, and a new verifier round starts.
+5. **Stop.** A round on HEAD with zero must-fix findings ends the loop and `/bloom-feature` follows `/bloom-pr`. It stops **without** a PR after 3 verifier rounds, or earlier if a must-fix finding comes back after a fix or a round has more must-fix findings than the one before; it then hands back the open findings, what it tried, and the evidence paths.
+6. **`/bloom-pr`** checks the evidence is complete for HEAD, runs `./bloom/control publish`, opens the PR into `qa` with the report's PASS, FAIL and "Not checked", the independent pass and a **Deferred findings** section (or "none") in the body, and posts a comment with the screenshots embedded and the videos linked.
+7. **Review.** Read the PR comment (report, screenshots, videos), the readbacks, the "Not checked" list and the deferred findings, **then** the diff.
+
+`/bloom-verify`, `/bloom-pr` and the `bloom-verifier` agent can still be run by hand. Run by hand without an independent pass, `/bloom-pr` asks before opening the PR.
 
 **`/bloom-sweep`** is the whole-product version: every journey in `bloom/journeys.md`, fanned out across agents, findings triaged, fixes verified, looped until a round produces nothing worth fixing.
 
@@ -69,7 +77,8 @@ All print JSON. Exit `0` ok, `1` the product failed (build, migration, startup),
 ```
 bloom/evidence/<commit-sha>/
   report.md         what changed, each check (PASS / FAIL / NOT CHECKED) with a link, findings, what was not checked
-  independent.md    from the independent agent
+  independent.md    from the bloom-verifier agent, one per verified sha
+  deferred.md       findings left unfixed, each with its reason (copied into the PR body)
   sweep-<area>.md   from /bloom-sweep
   screens/*.png     screenshots
   video/*           browser (.webm) and device (.mp4) recordings

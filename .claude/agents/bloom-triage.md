@@ -27,10 +27,12 @@ Reply in exactly this shape, nothing else:
 
 ```
 VERDICT: FIX | NOT WORTH IT | ENVIRONMENT
-SEVERITY: Blocker | High | Medium | Low
+SEVERITY: High | Medium | Low
 REASON: one or two sentences a non-technical person would understand
 FIX SIZE: tiny (one file, obvious) | small | large | unknown
 RISK: what could break if it is fixed
 ```
+
+Severity uses the scale in `.claude/agents/bloom-verifier.md` (High: wrong data, security or auth, other users' data, data loss, crash on a main path; Medium: wrong behavior on an edge path; Low: minor, cosmetic or hardening). If the finding already has one, keep it unless the evidence says otherwise.
 
 If the verdict is FIX and the fix size is large, say what the smallest acceptable fix is in REASON.
