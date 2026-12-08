@@ -263,10 +263,10 @@ export function EnhancedRecentActivity({
                         <span>{activity.location}</span>
                       </div>
 
-                      {activity.customerId && (
+                      {activity.customerName && (
                         <div className="flex items-center gap-1">
                           <User className="h-3 w-3" />
-                          <span>{activity.customerId}</span>
+                          <span>{activity.customerName}</span>
                         </div>
                       )}
 
@@ -280,10 +280,10 @@ export function EnhancedRecentActivity({
                         </div>
                       )}
 
-                      {activity.revenue && (
+                      {(activity.revenue ?? 0) > 0 && (
                         <div className="flex items-center gap-1">
                           <TrendingUp className="h-3 w-3" />
-                          <span>${activity.revenue.toFixed(2)}</span>
+                          <span>${(activity.revenue ?? 0).toFixed(2)}</span>
                         </div>
                       )}
                     </div>

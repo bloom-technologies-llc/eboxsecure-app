@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
@@ -38,6 +39,7 @@ export default function LocationNoteForm({
   onSuccess,
   onCancel,
 }: LocationNoteFormProps) {
+  const router = useRouter();
   const { toast } = useToast();
   const utils = api.useUtils();
   const isEditing = !!noteId;
@@ -59,6 +61,8 @@ export default function LocationNoteForm({
         form.reset();
         utils.locations.locationNotes.query.invalidate({ locationId });
         utils.locations.getLocationDetails.invalidate({ locationId });
+        // The details page renders notes from server props.
+        router.refresh();
         onSuccess?.();
       },
       onError: (error) => {
@@ -79,6 +83,8 @@ export default function LocationNoteForm({
         });
         utils.locations.locationNotes.query.invalidate({ locationId });
         utils.locations.getLocationDetails.invalidate({ locationId });
+        // The details page renders notes from server props.
+        router.refresh();
         onSuccess?.();
       },
       onError: (error) => {

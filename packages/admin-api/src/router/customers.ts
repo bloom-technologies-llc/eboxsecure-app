@@ -1,4 +1,10 @@
-import { CommentType, NoteType, UserType } from "@prisma/client";
+import type { Prisma } from "@prisma/client";
+import {
+  CommentType,
+  NoteType,
+  SubscriptionType,
+  UserType,
+} from "@prisma/client";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 
@@ -35,10 +41,36 @@ const paginationSchema = z.object({
   limit: z.number().min(1).max(100).optional().default(20),
 });
 
+const listCustomersSchema = paginationSchema.extend({
+  search: z.string().trim().max(100).optional(),
+  subscriptions: z.array(z.nativeEnum(SubscriptionType)).optional(),
+});
+
+const customerSearchWhere = (
+  search: string,
+): Prisma.CustomerAccountWhereInput => {
+  const contains = { contains: search, mode: "insensitive" as const };
+  const or: Prisma.CustomerAccountWhereInput[] = [
+    { firstName: contains },
+    { lastName: contains },
+    { email: contains },
+    { phoneNumber: contains },
+  ];
+  // "First Last" typed as one term
+  const [first, ...rest] = search.split(/\s+/);
+  if (first && rest.length > 0) {
+    or.push({
+      firstName: { contains: first, mode: "insensitive" },
+      lastName: { contains: rest.join(" "), mode: "insensitive" },
+    });
+  }
+  return { OR: or };
+};
+
 export const customersRouter = createTRPCRouter({
   // List all customers with order counts (with pagination)
   getAllCustomers: protectedAdminProcedure
-    .input(paginationSchema)
+    .input(listCustomersSchema)
     .query(async ({ ctx, input }) => {
       const userId = ctx.session.userId;
       const userType = await ctx.db.user.findUnique({
@@ -55,10 +87,18 @@ export const customersRouter = createTRPCRouter({
 
       const skip = (input.page - 1) * input.limit;
 
+      const filters: Prisma.CustomerAccountWhereInput[] = [];
+      if (input.search) filters.push(customerSearchWhere(input.search));
+      if (input.subscriptions && input.subscriptions.length > 0) {
+        filters.push({ subscription: { in: input.subscriptions } });
+      }
+
       if (userType.userType === UserType.CORPORATE) {
         // Corporate users can see all customers
+        const where: Prisma.CustomerAccountWhereInput = { AND: filters };
         const [customers, totalCount] = await Promise.all([
           ctx.db.customerAccount.findMany({
+            where,
             include: {
               orders: {
                 select: { id: true },
@@ -71,7 +111,7 @@ export const customersRouter = createTRPCRouter({
             skip,
             take: input.limit,
           }),
-          ctx.db.customerAccount.count(),
+          ctx.db.customerAccount.count({ where }),
         ]);
 
         const totalPages = Math.ceil(totalCount / input.limit);
@@ -101,12 +141,17 @@ export const customersRouter = createTRPCRouter({
           });
         }
 
-        const whereClause = {
-          orders: {
-            some: {
-              shippedLocationId: employee.locationId,
+        const whereClause: Prisma.CustomerAccountWhereInput = {
+          AND: [
+            {
+              orders: {
+                some: {
+                  shippedLocationId: employee.locationId,
+                },
+              },
             },
-          },
+            ...filters,
+          ],
         };
 
         const [customers, totalCount] = await Promise.all([

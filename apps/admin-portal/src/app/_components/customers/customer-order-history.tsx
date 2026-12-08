@@ -164,7 +164,7 @@ export default function CustomerOrderHistory({
 
                     <div className="flex items-center gap-1 text-sm font-medium">
                       <DollarSign className="h-4 w-4 text-gray-400" />
-                      {formatCurrency(order.total)}
+                      {order.total === -1 ? "N/A" : formatCurrency(order.total)}
                     </div>
                   </div>
                 </div>

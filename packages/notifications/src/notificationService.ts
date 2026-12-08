@@ -126,10 +126,21 @@ export class NotificationService {
         from: this.fromEmail,
         to: toEmail,
         subject: template.subject,
-        html: template.html(message, metadata),
+        html: template.html(escapeHtml(message), metadata),
       });
     } catch (error) {
       console.error(`Failed to send notification email [${type}]:`, error);
     }
   }
+}
+
+// Messages can carry merchant- or staff-entered text (e.g. a Shopify order
+// name), so escape it before it goes into the HTML email body.
+function escapeHtml(text: string) {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }

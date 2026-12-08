@@ -63,7 +63,7 @@ export default function Page() {
       if (notification.orderId) {
         router.push({
           pathname: "/(tabs)/(orders)/order-detail",
-          params: { orderId: notification.orderId.toString() },
+          params: { id: notification.orderId.toString() },
         });
       }
     },

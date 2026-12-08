@@ -3,7 +3,7 @@ import { Clock, MapPin, Phone, Truck } from "lucide-react";
 import { Container } from "@ebox/ui/container";
 
 const locationDetails = {
-  address: "123 Main Street, Carmel, IN 46032",
+  address: "1964 Rhettsbury St, Carmel, IN 46032",
   hours:
     "Monday - Friday: 8:00 AM - 6:00 PM\nSaturday: 9:00 AM - 1:00 PM\nSunday: Closed",
   phone: "(317) 555-1234",

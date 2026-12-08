@@ -188,14 +188,20 @@ export default function CarrierOrdersTable({
                 onClick={() => handleRowClick(order.id)}
               >
                 <TableCell className="font-medium">#{order.id}</TableCell>
-                <TableCell>{order.vendorOrderId}</TableCell>
+                <TableCell>
+                  {order.vendorOrderId.startsWith("DEFAULT_")
+                    ? order.id
+                    : order.vendorOrderId}
+                </TableCell>
                 <TableCell>
                   {order.customer.firstName && order.customer.lastName
                     ? `${order.customer.firstName} ${order.customer.lastName}`
                     : order.customer.email || "Unknown Customer"}
                 </TableCell>
                 <TableCell>{order.shippedLocation.name}</TableCell>
-                <TableCell>${order.total.toFixed(2)}</TableCell>
+                <TableCell>
+                  {order.total === -1 ? "N/A" : `$${order.total.toFixed(2)}`}
+                </TableCell>
                 <TableCell>
                   {format(new Date(order.createdAt), "MMM dd, yyyy")}
                 </TableCell>

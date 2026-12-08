@@ -42,7 +42,9 @@ export default function AddTrustedContactModal({
       console.error("Failed to send invitation:", error);
       toast({
         title: "Failed to send invitation",
-        description: error.message || "Something went wrong. Please try again.",
+        description: error.data?.zodError
+          ? "Please enter a valid email address."
+          : error.message || "Something went wrong. Please try again.",
         variant: "destructive",
       });
       setIsSubmitting(false);

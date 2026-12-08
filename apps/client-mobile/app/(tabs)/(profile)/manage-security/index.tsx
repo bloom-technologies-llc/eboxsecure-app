@@ -1,12 +1,6 @@
 import type { PhoneNumberResource } from "@clerk/types";
-import {
-  Alert,
-  SafeAreaView,
-  Switch,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Alert, Switch, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Link } from "expo-router";
 import BackBreadcrumb from "@/components/ui/BackBreadcrumb";
 import { e164ToHumanReadable } from "@/utils/formatter";

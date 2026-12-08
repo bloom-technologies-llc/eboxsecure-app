@@ -25,6 +25,19 @@
       "env": {
         "EXPO_PUBLIC_API_URL": "https://app.eboxsecure.com"
       }
+    },
+    "qa": {
+      "autoIncrement": true,
+      "env": {
+        "APP_VARIANT": "qa",
+        "EXPO_PUBLIC_API_URL": "https://app-qa.eboxsecure.com",
+        "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_test_bW9kZXJuLWZlbGluZS0xMS5jbGVyay5hY2NvdW50cy5kZXYk"
+      },
+      "android": {
+        "buildType": "apk",
+        "distribution": "internal"
+      },
+      "environment": "preview"
     }
   },
   "submit": {
@@ -33,6 +46,11 @@
         "releaseStatus": "draft"
       }
     },
-    "production": {}
+    "production": {},
+    "qa": {
+      "ios": {
+        "ascAppId": "6661032450"
+      }
+    }
   }
 }

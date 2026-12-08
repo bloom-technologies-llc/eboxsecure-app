@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowUp, Filter, Search, SortDesc } from "lucide-react";
 
@@ -54,6 +54,19 @@ export default function LocationsTable({
     initialLocations.map((loc) => ({ ...loc, selected: false })),
   );
   const [selectAll, setSelectAll] = useState<boolean>(false);
+  // Keep in sync with server props (e.g. after router.refresh() when a
+  // location is created), preserving row selection.
+  useEffect(() => {
+    setLocations((prev) => {
+      const selectedIds = new Set(
+        prev.filter((loc) => loc.selected).map((loc) => loc.id),
+      );
+      return initialLocations.map((loc) => ({
+        ...loc,
+        selected: selectedIds.has(loc.id),
+      }));
+    });
+  }, [initialLocations]);
   const [selectedTypes, setSelectedTypes] = useState<LocationType[]>([]);
   const [sortBy, setSortBy] = useState<SortField>("id");
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");

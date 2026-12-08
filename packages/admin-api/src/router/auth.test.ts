@@ -754,4 +754,40 @@ describe("auth router", () => {
       });
     });
   });
+
+  describe("orders.markOrderAsPickedUp procedure", () => {
+    beforeEach(() => {
+      vi.useRealTimers();
+      vi.stubEnv(
+        "PICKUP_TOKEN_JWT_SECRET_KEY",
+        MOCK_PICKUP_TOKEN_JWT_SECRET_KEY,
+      );
+      vi.stubEnv("PICKUP_TOKEN_ISSUER", MOCK_PICKUP_TOKEN_ISSUER);
+      vi.stubEnv("PICKUP_TOKEN_AUDIENCE", MOCK_PICKUP_TOKEN_AUDIENCE);
+      db.user.findUnique.mockResolvedValue({
+        userType: "CORPORATE",
+        id: "",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+    });
+
+    it("refuses to mark an order picked up without a valid pickup token.", async () => {
+      const ctx = getContext();
+      const caller = createCallerFactory(appRouter)({ ...ctx, db });
+
+      await expect(
+        caller.orders.markOrderAsPickedUp({
+          orderId: 1,
+          pickupToken: "not-a-real-token",
+        }),
+      ).rejects.toThrowError(
+        expect.objectContaining({
+          code: "BAD_REQUEST",
+          message: "Invalid or corrupted QR code. Please try again.",
+        }),
+      );
+      expect(db.order.updateMany).not.toHaveBeenCalled();
+    });
+  });
 });

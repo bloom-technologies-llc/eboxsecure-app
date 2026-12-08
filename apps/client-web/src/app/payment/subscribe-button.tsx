@@ -51,7 +51,9 @@ const SubscribeButton = ({
       </Button>
       {error && (
         <p role="alert" className="mt-2 text-center text-sm text-red-600">
-          We couldn&apos;t start checkout. Please try again.
+          {error.data?.code === "BAD_REQUEST"
+            ? error.message
+            : "We couldn't start checkout. Please try again."}
         </p>
       )}
     </>

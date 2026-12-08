@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import {
   Keyboard,
-  SafeAreaView,
   Text,
   TextInput,
   TouchableOpacity,
@@ -11,6 +10,7 @@ import {
   View,
 } from "react-native";
 import { OtpInput } from "react-native-otp-entry";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Redirect, useRouter } from "expo-router";
 import BackBreadcrumb from "@/components/ui/BackBreadcrumb";
 import { showToast } from "@/utils/toast";
@@ -81,11 +81,11 @@ const ForgotPasswordPage = () => {
         await setActive({ session: attemptedReset.createdSessionId });
         router.replace("/");
       } else {
-        setError("Error: unable to reset password. Pleas try again later.");
+        setError("Error: unable to reset password. Please try again later.");
         console.error(JSON.stringify(attemptedReset, null, 2));
       }
     } catch (err) {
-      setError("Error: unable to reset password. Pleas try again later.");
+      setError("Error: unable to reset password. Please try again later.");
       console.error(JSON.stringify(err, null, 2));
     }
   }
