@@ -1,7 +1,6 @@
 ---
 name: bloom-verify
-description: Drive the real EboxSecure apps against an isolated database and record evidence of what works and what does not. Use for /bloom-verify [claim]. For anything beyond docs, `bloom/` or no-behavior refactors, the independent pass runs it in a fresh thread, not the one that built the change.
-disable-model-invocation: true
+description: Drive the real EboxSecure apps against an isolated database and record evidence of what works and what does not. Use for /bloom-verify [claim], or from /bloom-feature and the bloom-verifier agent. For anything beyond docs, `bloom/` or no-behavior refactors, the independent pass is a separate bloom-verifier agent with its own context, not the thread that built the change.
 ---
 
 # Drive it, record what you saw
@@ -18,7 +17,7 @@ There is no pass/fail machinery and there are no scripted end-to-end tests. The 
    - **Payments:** Stripe is the test account. `up` forwards Stripe webhooks to the local site, so checkout with card `4242 4242 4242 4242` completes and the subscription lands in the database. Declines: `4000 0000 0000 0002`; 3-D Secure: `4000 0025 0000 3155`.
 4. **Try to break it.** Empty, huge and malformed input; the same request twice; a second actor (`--as customerB`, `--as associate`) reading or changing the first actor's data; no, bad or expired token; a retry of a request that already succeeded. Anything surprising is a finding.
 5. **Report.** Write `bloom/evidence/<sha>/report.md`: what changed; each check as claim, what you did, result (PASS, FAIL or NOT CHECKED) and a relative link to the screenshot, video or readback that shows it; findings; and a "Not checked" list (SMS and email delivery are switched off, the simulator and emulator have no camera, data is synthetic). Every link must resolve; the Stop hook rejects a report whose links do not.
-6. **Findings go to triage.** Before fixing anything you found, give each finding to the `bloom-triage` agent. Fix only what it marks FIX.
+6. **Findings go to triage.** Before fixing anything you found, give each finding to the `bloom-triage` agent. Fix only what it marks FIX, plus the must-fix findings listed in `/bloom-feature`.
 7. **Clean up.** `./bloom/control down`. Branches also expire after 24 hours.
 
 Rules: never touch production; never use live third-party credentials. Do not soften a negative result, and do not claim a check you did not run. If something could not run, say so and why.

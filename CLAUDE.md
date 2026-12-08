@@ -14,8 +14,8 @@ Verification is an agent driving the real app against an isolated database and r
 
 - `./bloom/control up [--fresh]`, `browse --app web|admin|marketing [--as <actor>]`, `mobile --app customer|scanner [--platform ios|android]`, `token --as <actor>`, `db "<select>"`, `publish`, `down`. All print JSON.
 - Evidence lives in `bloom/evidence/<commit-sha>/`. The report states each check, its result (PASS, FAIL or NOT CHECKED) with a link to the file that shows it, findings, and what was not checked. Never claim a check you did not run, and never soften a negative result.
-- Every finding goes to the `bloom-triage` agent before it is fixed. Fix only what it marks FIX. This is what stops the verify-fix loop from chasing nitpicks.
-- Every change except docs/copy, `bloom/` and no-behavior refactors also gets an independent pass by the `bloom-verifier` agent in a fresh thread.
+- Every finding goes to the `bloom-triage` agent before it is fixed, and only what it marks FIX is fixed. This is what stops the verify-fix loop from chasing nitpicks. The exception is the must-fix list in `/bloom-feature` (Behavior FAILs, reproduced or High findings, auth, other users' data, migrations, data loss, non-idempotent retries): those are always fixed.
+- Every change except docs/copy, `bloom/` and no-behavior refactors also gets an independent pass by a new `bloom-verifier` agent with its own context. `/bloom-feature` spawns one every round, at most three rounds.
 
 ## Safety
 
@@ -31,4 +31,4 @@ Verification is an agent driving the real app against an isolated database and r
 
 ## Commands
 
-`/bloom-feature` (build, then verify), `/bloom-verify` (drive the app, record evidence), `/bloom-sweep` (whole product, verify and fix in a loop), `/bloom-pr` (open the PR with evidence), `/bloom-correct` (make repeated mistakes impossible). Pull requests target `qa`. Branches are `t3/<name>`.
+`/bloom-feature` (build, verify, independent verifier, fix in a loop, then PR), `/bloom-verify` (drive the app, record evidence), `/bloom-sweep` (whole product, verify and fix in a loop), `/bloom-pr` (open the PR with evidence), `/bloom-correct` (make repeated mistakes impossible). Pull requests target `qa`. Branches are `t3/<name>`.
