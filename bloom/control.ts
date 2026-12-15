@@ -624,21 +624,38 @@ async function clerkUserByEmail(secretKey: string, email: string) {
   return users[0]
 }
 
+// Evidence videos are .mp4 with idle time cut (bloom/video.sh); see CONTRACT.md "Videos" in bloom-stack.
+function toMp4(input: string, output: string): { ok: boolean; note: string } {
+  const done = spawnSync(path.join(BLOOM, 'video.sh'), [input, output], { encoding: 'utf8', timeout: 600000 })
+  const lines = (done.stderr ?? '').trim().split('\n').filter(Boolean)
+  if (done.status === 0) return { ok: true, note: lines.at(-1) ?? '' }
+  return { ok: false, note: lines.at(-1) ?? done.error?.message ?? `video.sh exited ${done.status}` }
+}
+
+// The browser process converts its recording after SIGTERM and leaves the outcome here.
+const VIDEO_RESULT = path.join(STATE, 'browse-video.json')
+
+// What `down` says about a recording it stopped; a failed conversion is a warning, the teardown still happens.
+const videoNote = (video: any) => (video ? (video.ok ? { video: video.video } : { videoError: `VIDEO_FAILED: ${video.note}. Raw recording kept at ${video.raw}; convert it with ./bloom/video.sh <raw> <evidence>/video/<name>.mp4` }) : {})
+
 function stopBrowse() {
   const file = path.join(STATE, 'browse.json')
   const running = readJson(file)
+  fs.rmSync(VIDEO_RESULT, { force: true })
   if (running?.pid && pidAlive(running.pid)) {
     process.kill(running.pid, 'SIGTERM')
-    const deadline = Date.now() + 30000
+    const deadline = Date.now() + 180000
     while (Date.now() < deadline && pidAlive(running.pid)) spawnSync('sleep', ['0.2'])
   }
   fs.rmSync(file, { force: true })
+  return readJson(VIDEO_RESULT)
 }
 
 async function cmdBrowse(flags: Record<string, any>) {
   if (flags.stop) {
-    stopBrowse()
-    emit({ ok: true, command: 'browse', stopped: true })
+    const video = stopBrowse()
+    if (video && !video.ok) throw envFail('VIDEO_FAILED', `The recording was not converted to .mp4: ${video.note}`, `Raw recording kept at ${video.raw}; convert it with ./bloom/video.sh <raw> <evidence>/video/<name>.mp4 (needs ffmpeg with libx264)`)
+    emit({ ok: true, command: 'browse', stopped: true, ...(video ? { video: video.video, note: video.note } : {}) })
     return
   }
   const appName: string = flags.app ?? 'web'
@@ -704,9 +721,21 @@ async function cmdBrowse(flags: Record<string, any>) {
   })
   const recording = session.page.video()
   if (!session.page.isClosed()) await session.page.close()
-  if (recording) await recording.saveAs(path.join(ensureDir(path.join(dir, 'video')), `${appName}${actorLabel && target === 'local' ? `-${actorLabel}` : ''}-${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}.webm`))
-  await session.context.close()
-  fs.rmSync(scratch, { recursive: true, force: true })
+  let keepScratch = false
+  if (recording) {
+    const raw = path.join(scratch, 'raw.webm')
+    const out = path.join(ensureDir(path.join(dir, 'video')), `${appName}${actorLabel && target === 'local' ? `-${actorLabel}` : ''}-${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}.mp4`)
+    await recording.saveAs(raw)
+    await session.context.close()
+    const converted = toMp4(raw, out)
+    // Never ship the raw .webm: on failure keep it out of video/ and say where it is.
+    keepScratch = !converted.ok
+    if (!converted.ok) console.error(`VIDEO_FAILED: ${converted.note}. Raw recording kept at ${raw}`)
+    fs.writeFileSync(VIDEO_RESULT, JSON.stringify({ ok: converted.ok, note: converted.note, video: path.relative(ROOT, out), raw }))
+  } else {
+    await session.context.close()
+  }
+  if (!keepScratch) fs.rmSync(scratch, { recursive: true, force: true })
   fs.rmSync(stateFile, { force: true })
 }
 
@@ -823,7 +852,7 @@ async function cmdMobile(flags: Record<string, any>) {
 }
 
 const EVIDENCE_BRANCH = 'bloom-evidence'
-const MEDIA = /\.(png|webm|mp4|json|md)$/
+const MEDIA = /\.(png|mp4|json|md)$/
 
 function githubWebBase(): string {
   const url = git('remote', 'get-url', 'origin')
@@ -832,11 +861,13 @@ function githubWebBase(): string {
   return `https://github.com/${found[1]}`
 }
 
-function shrinkVideo(file: string) {
-  if (!/\.(mp4|webm)$/.test(file) || fs.statSync(file).size < 3_000_000) return
-  const out = `${file}.small${path.extname(file)}`
-  const codec = file.endsWith('.webm') ? ['-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '40', '-deadline', 'realtime', '-cpu-used', '8'] : ['-vf', 'scale=540:-2', '-crf', '30']
-  const done = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', file, ...codec, '-an', out], { stdio: 'ignore' })
+// Cut idle time in an .mp4 (bloom/video.sh, in place; safe to run again), then shrink it if it is still big.
+function prepareVideo(file: string) {
+  const prepared = toMp4(file, file)
+  if (!prepared.ok) throw envFail('VIDEO_FAILED', `bloom/video.sh failed on ${path.basename(file)}: ${prepared.note}`, 'Needs ffmpeg with libx264. Fix it and run publish again; videos are never published as they were recorded')
+  if (fs.statSync(file).size < 3_000_000) return
+  const out = `${file}.small.mp4`
+  const done = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', file, '-vf', 'scale=540:-2', '-crf', '30', '-movflags', '+faststart', '-an', out], { stdio: 'ignore' })
   if (done.status === 0 && fs.statSync(out).size < fs.statSync(file).size) fs.renameSync(out, file)
   else fs.rmSync(out, { force: true })
 }
@@ -875,12 +906,14 @@ async function cmdPublish(flags: Record<string, any>) {
   }
   const target = path.join(work, sha)
   fs.rmSync(target, { recursive: true, force: true })
+  const webm = walkEvidence(source).filter((file) => /\.webm$/.test(file))
+  if (webm.length) throw envFail('WEBM_EVIDENCE', `video/ must hold only .mp4 files, found ${webm.map((f) => path.relative(source, f)).join(', ')}`, 'Convert each with ./bloom/video.sh <file>.webm <file>.mp4, delete the .webm and fix the links in report.md')
   for (const file of walkEvidence(source)) {
     if (!MEDIA.test(file) || file.endsWith('pr-comment.md')) continue
     const destination = path.join(target, path.relative(source, file))
     ensureDir(path.dirname(destination))
     fs.copyFileSync(file, destination)
-    shrinkVideo(destination)
+    if (destination.endsWith('.mp4')) prepareVideo(destination)
   }
   run('add', '--all')
   const pending = run('status', '--porcelain')
@@ -891,14 +924,14 @@ async function cmdPublish(flags: Record<string, any>) {
   const raw = (rel: string) => `${web}/blob/${EVIDENCE_BRANCH}/${sha}/${rel}?raw=true`
   const files = walkEvidence(target).map((file) => path.relative(target, file))
   const shots = files.filter((f) => f.startsWith('screens/') && f.endsWith('.png'))
-  const videos = files.filter((f) => f.startsWith('video/'))
+  const videos = files.filter((f) => f.startsWith('video/') && f.endsWith('.mp4'))
   const report = fs.readFileSync(path.join(target, 'report.md'), 'utf8').replace(/\]\(((?!https?:|mailto:|\/)[^)#]+)\)/g, (_, rel) => `](${raw(rel)})`)
   const body = [
     `## Bloom evidence for [\`${sha.slice(0, 8)}\`](${web}/commit/${sha})`,
     '',
     report.trim(),
     '',
-    ...(videos.length ? ['### Videos', '', ...videos.map((v) => `- [${path.basename(v)}](${raw(v)})`), ''] : []),
+    ...(videos.length ? ['### Videos', '', ...videos.flatMap((v) => [`<video src="${raw(v)}" controls muted width="640"></video>`, '', `[${path.basename(v)}](${raw(v)})`, ''])] : []),
     ...(shots.length ? ['### Screenshots', '', ...shots.map((f) => `<img src="${raw(f)}" alt="${path.basename(f)}" width="260">`), ''] : []),
     `<sub>Evidence is stored on the \`${EVIDENCE_BRANCH}\` branch under \`${sha}/\`.</sub>`
   ].join('\n')
@@ -920,14 +953,14 @@ async function cmdStatus() {
 
 async function cmdDown() {
   const instance = readInstance()
-  stopBrowse()
+  const video = stopBrowse()
   const metro = readJson(path.join(STATE, 'metro.json'))
   if (metro) {
     stopPid(metro.pid)
     fs.rmSync(path.join(STATE, 'metro.json'), { force: true })
   }
   if (!instance) {
-    emit({ ok: true, command: 'down', note: 'nothing running' })
+    emit({ ok: true, command: 'down', note: 'nothing running', ...videoNote(video) })
     return
   }
   stopProcesses(instance)
@@ -940,7 +973,7 @@ async function cmdDown() {
     deleted = true
   }
   fs.rmSync(path.join(STATE, 'instance.json'), { force: true })
-  emit({ ok: true, command: 'down', branchDeleted: deleted, evidenceKept: true })
+  emit({ ok: true, command: 'down', branchDeleted: deleted, evidenceKept: true, ...videoNote(video) })
 }
 
 async function main() {
