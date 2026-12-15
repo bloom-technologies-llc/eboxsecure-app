@@ -15,7 +15,7 @@ It can drive the **customer site** (`web`, which also serves the mobile API), th
    - **Everything else** goes to the `bloom-triage` agent, which is deliberately biased toward "not worth it". FIX verdicts are fixed; the rest are deferred, one line each with the reason, in `bloom/evidence/<sha>/deferred.md`, carried forward to the final HEAD.
 4. **Fix and go again.** Must-fix findings are fixed in new commits, `/bloom-verify` runs again for the new HEAD, and a new verifier round starts.
 5. **Stop.** A round on HEAD with zero must-fix findings ends the loop and `/bloom-feature` follows `/bloom-pr`. It stops **without** a PR after 3 verifier rounds, or earlier if a must-fix finding comes back after a fix or a round has more must-fix findings than the one before; it then hands back the open findings, what it tried, and the evidence paths.
-6. **`/bloom-pr`** checks the evidence is complete for HEAD, runs `./bloom/control publish`, opens the PR into `qa` with the report's PASS, FAIL and "Not checked", the independent pass and a **Deferred findings** section (or "none") in the body, and posts a comment with the screenshots embedded and the videos linked.
+6. **`/bloom-pr`** checks the evidence is complete for HEAD, runs `./bloom/control publish`, opens the PR into `qa` with the report's PASS, FAIL and "Not checked", the independent pass and a **Deferred findings** section (or "none") in the body, and posts a comment with the screenshots and the videos embedded (each video also linked below it).
 7. **Review.** Read the PR comment (report, screenshots, videos), the readbacks, the "Not checked" list and the deferred findings, **then** the diff.
 
 `/bloom-verify`, `/bloom-pr` and the `bloom-verifier` agent can still be run by hand. Run by hand without an independent pass, `/bloom-pr` asks before opening the PR.
@@ -28,9 +28,9 @@ It can drive the **customer site** (`web`, which also serves the mobile API), th
 
 | Surface | How |
 |---|---|
-| Customer site, admin portal, marketing site | `./bloom/control browse --app web\|admin\|marketing [--as <actor>] [--path /x] [--mobile-viewport] [--headed]` signs the actor in with a Clerk sign-in token, opens the app, holds it open and **records a video** that `browse --stop` saves under `video/`. Run it in the background, then attach to the printed `cdpUrl` (`chromium.connectOverCDP(cdpUrl)`, or Playwright MCP `--cdp-endpoint`). Select by role and label |
+| Customer site, admin portal, marketing site | `./bloom/control browse --app web\|admin\|marketing [--as <actor>] [--path /x] [--mobile-viewport] [--headed]` signs the actor in with a Clerk sign-in token, opens the app, holds it open and **records a video** that `browse --stop` (or `down`) saves under `video/` as an `.mp4` with the idle time cut (`bloom/video.sh`). Run it in the background, then attach to the printed `cdpUrl` (`chromium.connectOverCDP(cdpUrl)`, or Playwright MCP `--cdp-endpoint`). Select by role and label |
 | The deployed QA site | `./bloom/control browse --target qa --app web\|admin [--email <clerk test user>]`, for final evidence on what the client will use. Never writes to the QA database directly |
-| Customer app, scanner app | `./bloom/control mobile --app customer\|scanner [--platform ios\|android]` starts Metro against this worktree's API and prints the bundle id, sign-in emails and password. Drive and record with the device tools (`device_open`, then the `agent-device` command it returns). Needs `./bloom/control mobile-build --app ... --platform ...` once per device |
+| Customer app, scanner app | `./bloom/control mobile --app customer\|scanner [--platform ios\|android]` starts Metro against this worktree's API and prints the bundle id, sign-in emails and password. Drive and record with the device tools (`device_open`, then the `agent-device` command it returns); the recordings are `.mp4` and `publish` cuts their idle time too. Needs `./bloom/control mobile-build --app ... --platform ...` once per device |
 | API | `./bloom/control token --as <actor>` prints a short-lived bearer token and the tRPC URL. Use `customerB`'s token against `customerA`'s order to check isolation |
 | Database | `./bloom/control db "<select>"` is read-only. Use it after every write you claim |
 
@@ -69,7 +69,7 @@ All print JSON. Exit `0` ok, `1` the product failed (build, migration, startup),
 | `./bloom/control mobile ...` / `mobile-build ...` | See above |
 | `./bloom/control token --as <actor>` | Bearer token for the API |
 | `./bloom/control db "<select>"` | Read-only query, saved under `readback/` |
-| `./bloom/control publish` | Needs a clean tree and complete evidence. Pushes `bloom/evidence/<sha>/` to the `bloom-evidence` branch and writes `pr-comment.md` |
+| `./bloom/control publish` | Needs a clean tree and complete evidence. Runs `bloom/video.sh` on every `.mp4` in `video/`, pushes `bloom/evidence/<sha>/` to the `bloom-evidence` branch and writes `pr-comment.md`. Refuses a `.webm` in `video/` |
 | `./bloom/control down` | Stops everything and deletes this worktree's Neon branch |
 
 ## Evidence
@@ -81,7 +81,7 @@ bloom/evidence/<commit-sha>/
   deferred.md       findings left unfixed, each with its reason (copied into the PR body)
   sweep-<area>.md   from /bloom-sweep
   screens/*.png     screenshots
-  video/*           browser (.webm) and device (.mp4) recordings
+  video/*.mp4       browser and device recordings, always .mp4, idle time cut (see bloom/video.sh)
   readback/*.json   database readbacks
 ```
 
@@ -89,7 +89,7 @@ Evidence is git-ignored and local until `publish`. Every relative link in `repor
 
 ## First time on a machine
 
-Node 20+, the Stripe CLI (`brew install stripe/stripe-cli/stripe`), Xcode with an iOS simulator, and for Android the SDK with an emulator (`ANDROID_HOME` set). Secrets live in `~/.bloom-secrets/eboxsecure.env` (permissions `600`), never in the repo:
+Node 20+, ffmpeg with libx264 (`brew install ffmpeg`; turns recordings into `.mp4`), the Stripe CLI (`brew install stripe/stripe-cli/stripe`), Xcode with an iOS simulator, and for Android the SDK with an emulator (`ANDROID_HOME` set). Secrets live in `~/.bloom-secrets/eboxsecure.env` (permissions `600`), never in the repo:
 
 ```
 NEON_API_KEY, NEON_PROJECT_ID                         project-scoped key for the eboxsecure Neon project
@@ -109,6 +109,8 @@ Without them, bloom does nothing and the Stop hook does not block you. `./bloom/
 | `MIGRATION_FAILED`, `BUILD_FAILED`, `APP_NOT_READY` | A real failure in the change. Read `bloom/.state/<app>-build.log` or `<app>.log` |
 | `SEED_FAILED`, `SIDECAR_FAILED` | Read `bloom/.state/seed.log` or `sidecar.log` |
 | `BROWSE_RUNNING` | Use its `cdpUrl`, or `./bloom/control browse --stop` |
+| `VIDEO_FAILED` | `bloom/video.sh` could not make the `.mp4` (usually no ffmpeg). `browse --stop` prints where the raw recording was kept; install ffmpeg and convert it with `./bloom/video.sh <raw> <evidence>/video/<name>.mp4`. `publish` fails the same way rather than ship an unprocessed video |
+| `WEBM_EVIDENCE` | A `.webm` is in `video/` (a recording from before `video.sh`). Convert it with `./bloom/video.sh <file>.webm <file>.mp4`, delete the `.webm`, fix the links in `report.md` |
 | `METRO_PORT_BUSY` | Another worktree is running mobile; mobile runs one at a time |
 | A QR pickup says the session is invalid | The relay has not recorded the customer's session yet; wait five seconds (`db "select * from \"Session\""`) |
 | Stop hook blocks the end of a session | App code changed and the evidence for this commit is missing or has a broken link: commit, then follow `/bloom-verify` |
@@ -121,6 +123,7 @@ To skip the Stop hook for one branch, `touch bloom/.waive` and say so in the PR.
 bloom/control, control.ts   the driver            bloom/browse.ts      signed-in browser launch
 bloom/sidecar.ts            local KV + Clerk relay bloom/seed/run.ts    test users and fixtures
 bloom/check-evidence.sh     what complete evidence means (Stop hook and publish)
+bloom/video.sh              recording to .mp4 with idle time cut (needs ffmpeg with libx264)
 bloom/journeys.md           everything a person can do, for /bloom-sweep
 bloom/config.json           settings and the protected-host denylist
 .claude/skills, agents      /bloom-verify, /bloom-sweep, bloom-triage, bloom-verifier ...
